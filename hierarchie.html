@@ -3,194 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hiérarchie militaire — Brigade Spéciale</title>
-<link rel="icon" href="logo.png">
+<title>Brigades Spéciales — Hiérarchie</title>
+<link rel="icon" href="logo-or-vert.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&amp;family=Cinzel:wght@500;700&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0F0D0B}
-a{color:#D2B270}a:hover{color:#F0D9A4}
+body{margin:0;background:#12241A;color:#F1EAD8}
+a{color:#8FC49A}a:hover{color:#D9B866}
+summary::-webkit-details-marker{display:none}
+details .lbl::after{content:"Ouvrir +"}
+details[open] .lbl::after{content:"Fermer −"}
+a:focus-visible,summary:focus-visible{outline:3px solid #D9B866;outline-offset:3px}
 </style>
-<style>html{scroll-behavior:smooth}</style>
 </head>
 <body>
-<div style="background: #0F0D0B; color: #E6DCC4; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; line-height: 1.55">
-  <header style="padding: 16px 5%; border-bottom: 1px solid #3A3127; background: #15120F">
-    <nav style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
-      <a href="index.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #E6DCC4">
-        <img src="logo.png" alt="Emblème des Brigades Spéciales" style="width: 52px; height: 52px; object-fit: contain; display: block">
-        <span style="font-family: Cinzel, serif; font-weight: 700; font-size: 19px; letter-spacing: 4px">BRIGADE SPÉCIALE</span>
+<div style="color: #F1EAD8">
+  <header style="background: #1B3426; border-bottom: 1px solid #3E5E48">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 8px 4%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px">
+      <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #F1EAD8">
+        <img src="logo-or-vert.png" alt="Emblème des Brigades Spéciales" style="width: 44px; height: 44px; object-fit: contain; display: block">
+        <span style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 700">Brigades Spéciales</span>
       </a>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px 30px; font-family: Cinzel, serif; font-size: 14px; letter-spacing: 3px">
-        <a href="index.html" style="text-decoration: none">ACCUEIL</a>
-        <a href="#grades" style="text-decoration: none; color: #F0D9A4; border-bottom: 1px solid #B89A5E">HIÉRARCHIE</a>
-        <a href="structure.html" style="text-decoration: none">STRUCTURE</a>
-        <a href="registre.html" style="text-decoration: none">REGISTRE</a>
-      </div>
-    </nav>
+      <nav aria-label="Pages du site" style="display: flex; flex-wrap: wrap; gap: 0 4px"><a href="index.html" style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #F1EAD8; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Accueil</a><a href="hierarchie.html" aria-current="page" style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #F1EAD8; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; box-shadow: inset 0 -2px 0 #D9B866">Hiérarchie</a><a href="structure.html" style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #F1EAD8; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Structure</a><a href="equipements.html" style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #F1EAD8; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Équipements</a><a href="registre.html" style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #F1EAD8; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Registre</a></nav>
+    </div>
   </header>
-
-  <section style="padding: 72px 5% 56px; text-align: center; background: radial-gradient(ellipse at 50% 20%, #1F2A1C 0%, #0F0D0B 70%)">
-    <div style="max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px">
-      <img src="logo.png" alt="" style="width: 110px; height: 110px; object-fit: contain; display: block">
-      <p style="margin: 0; font-family: Cinzel, serif; font-size: 14px; letter-spacing: 6px; color: #B89A5E">✦ BRIGADES SPÉCIALES ✦</p>
-      <h1 style="margin: 0; font-family: 'Cinzel Decorative', serif; font-weight: 900; font-size: clamp(40px, 6vw, 72px); line-height: 1.05; color: #EADFC6">Hiérarchie militaire</h1>
-      <p style="margin: 0; font-style: italic; font-size: 23px; color: #C9BDA3">Les grades, du Commandant au Cadet, et la manière de s'adresser à chacun.</p>
-    </div>
-  </section>
-
-  <section style="padding: 0 5% 56px">
-    <div style="max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
-      <div style="border: 1px solid #5A4A33; padding: 24px; text-align: center; background: #15120F">
-        <p style="margin: 0 0 6px; font-family: Cinzel, serif; font-size: 13px; letter-spacing: 4px; color: #B89A5E">LE SALUT</p>
-        <p style="margin: 0; font-family: 'Cinzel Decorative', serif; font-size: 24px">« Mes respects, … »</p>
-        <p style="margin: 8px 0 0; font-size: 18px; color: #C9BDA3">Dû à tout Sous-officier et au-delà.</p>
-      </div>
-      <div style="border: 1px solid #5A4A33; padding: 24px; text-align: center; background: #15120F">
-        <p style="margin: 0 0 6px; font-family: Cinzel, serif; font-size: 13px; letter-spacing: 4px; color: #B89A5E">LE « MON »</p>
-        <p style="margin: 0; font-size: 18px; color: #C9BDA3">À partir d'Adjudant, seulement si le gradé est <em>votre supérieur</em> et qu'il s'agit d'un homme.</p>
-      </div>
-      <div style="border: 1px solid #5A4A33; padding: 24px; text-align: center; background: #15120F">
-        <p style="margin: 0 0 6px; font-family: Cinzel, serif; font-size: 13px; letter-spacing: 4px; color: #B89A5E">LÉGENDE</p>
-        <p style="margin: 0; font-size: 18px; color: #C9BDA3"><strong>M</strong> : masculin · <strong>F</strong> : féminin<br>Une seule appellation : identique pour tous.</p>
+  <section aria-label="Présentation" style="max-width: 1160px; margin: 28px auto 0; padding: 0 4%">
+    <div style="position: relative; overflow: hidden; background: radial-gradient(ellipse at 22% 45%, #22432F 0%, #132A1D 55%, #0D1C14 100%); border: 1px solid #D9B866; outline: 1px solid rgba(217,184,102,0.35); outline-offset: -10px; padding: 40px 6%">
+      <img src="logo-or-vert.png" alt="" style="position: absolute; right: -60px; bottom: -80px; width: 360px; height: 360px; object-fit: contain; opacity: 0.07; transform: rotate(-8deg); display: block">
+      <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 44px">
+        <div style="flex: 0 0 auto; width: 150px; height: 150px; border-radius: 50%; border: 2px solid #D9B866; box-shadow: 0 0 0 8px rgba(217,184,102,0.12); display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.18)">
+          <img src="logo-or-vert.png" alt="Emblème des Brigades Spéciales" style="width: 111px; height: 111px; object-fit: contain; display: block">
+        </div>
+        <div style="flex: 1 1 380px; min-width: 0">
+          <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; letter-spacing: 3px; text-transform: uppercase; color: #D9B866">Chapitre I</p>
+          <h1 style="margin: 10px 0 0; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: clamp(34px, 4.5vw, 52px); line-height: 1.08; color: #F6EFDD">Hiérarchie militaire</h1>
+          <div aria-hidden="true" style="display: flex; align-items: center; gap: 10px; margin: 16px 0"><span style="width: 70px; height: 2px; background: #D9B866"></span><span style="width: 8px; height: 8px; transform: rotate(45deg); background: #D9B866"></span><span style="width: 70px; height: 2px; background: #D9B866"></span></div>
+          <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.5; color: #C7D2BF">Les grades, du Commandant au Cadet, et la manière de s’adresser à chacun.</p>
+          
+        </div>
       </div>
     </div>
   </section>
-
-  <div id="grades" style="padding: 0 5% 88px">
-    <div style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
-    <section style="border: 1px solid #5A4A33; outline: 1px solid #2E2A22; outline-offset: 6px; background: #15120F; padding: 32px 36px">
-      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin-bottom: 6px">
-        <span style="font-family: 'Cinzel Decorative', serif; font-size: 26px; color: #B89A5E">I</span>
-        <h2 style="margin: 0; font-family: 'Cinzel Decorative', serif; font-size: 30px; color: #EADFC6">Officier de commandement</h2>
-      </div>
-      <p style="margin: 0 0 14px; color: #C9BDA3"><span style="font-family: Cinzel, serif; font-size: 15px; letter-spacing: 2px; color: #D2B270">CORPS DE CONCEPTION ET DE DIRECTION</span> — Commande les Brigades Spéciales dans leur ensemble.</p>
-      <div style="display: flex; flex-direction: column">
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 18px 0; border-top: 1px solid #2E2A22">
-          <div style="width: 56px; display: flex; justify-content: center"><svg width="54" height="16" viewBox="0 0 54 16" aria-hidden="true"><path transform="translate(0 0)" d="M8 1 L10 6 L15 6 L11 9.5 L12.5 15 L8 11.8 L3.5 15 L5 9.5 L1 6 L6 6 Z" fill="#D2B270"/><path transform="translate(18 0)" d="M8 1 L10 6 L15 6 L11 9.5 L12.5 15 L8 11.8 L3.5 15 L5 9.5 L1 6 L6 6 Z" fill="#D2B270"/><path transform="translate(36 0)" d="M8 1 L10 6 L15 6 L11 9.5 L12.5 15 L8 11.8 L3.5 15 L5 9.5 L1 6 L6 6 Z" fill="#D2B270"/></svg></div>
-          <p style="margin: 0; flex: 1 1 220px; font-family: Cinzel, serif; font-weight: 700; font-size: 19px; letter-spacing: 2px; color: #EADFC6">Commandant</p>
-          <p style="margin: 0; flex: 1 1 220px; font-style: italic"><span style="color: #6F6450; font-size: 15px; font-style: normal; font-family: Cinzel, serif; letter-spacing: 2px">M</span> <span>Mon Commandant</span></p>
-          <p style="margin: 0; flex: 1 1 200px; font-style: italic"><span style="color: #6F6450; font-size: 15px; font-family: Cinzel, serif; letter-spacing: 2px">F</span> <span>Commandant</span></p>
-        </div>
-      </div>
-    </section>
-    <section style="border: 1px solid #5A4A33; outline: 1px solid #2E2A22; outline-offset: 6px; background: #15120F; padding: 32px 36px">
-      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin-bottom: 6px">
-        <span style="font-family: 'Cinzel Decorative', serif; font-size: 26px; color: #B89A5E">II</span>
-        <h2 style="margin: 0; font-family: 'Cinzel Decorative', serif; font-size: 30px; color: #EADFC6">Officiers</h2>
-      </div>
-      <p style="margin: 0 0 14px; color: #C9BDA3"><span style="font-family: Cinzel, serif; font-size: 15px; letter-spacing: 2px; color: #D2B270">CORPS DE GESTION</span> — Supervisent la division qui leur est assignée ou assistent le Commandant.</p>
-        <p style="margin: 4px 0 8px; font-size: 18px; color: #B9C9A8; background: #172015; border: 1px solid #34402B; padding: 10px 16px">Détails complets : Titre III du Manuel de la Brigade Spéciale.</p>
-      <div style="display: flex; flex-direction: column">
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 18px 0; border-top: 1px solid #2E2A22">
-          <div style="width: 56px; display: flex; justify-content: center"><svg width="36" height="16" viewBox="0 0 36 16" aria-hidden="true"><path transform="translate(0 0)" d="M8 1 L10 6 L15 6 L11 9.5 L12.5 15 L8 11.8 L3.5 15 L5 9.5 L1 6 L6 6 Z" fill="#D2B270"/><path transform="translate(18 0)" d="M8 1 L10 6 L15 6 L11 9.5 L12.5 15 L8 11.8 L3.5 15 L5 9.5 L1 6 L6 6 Z" fill="#D2B270"/></svg></div>
-          <p style="margin: 0; flex: 1 1 220px; font-family: Cinzel, serif; font-weight: 700; font-size: 19px; letter-spacing: 2px; color: #EADFC6">Capitaine</p>
-          <p style="margin: 0; flex: 1 1 220px; font-style: italic"><span style="color: #6F6450; font-size: 15px; font-style: normal; font-family: Cinzel, serif; letter-spacing: 2px">M</span> <span>Mon Capitaine</span></p>
-          <p style="margin: 0; flex: 1 1 200px; font-style: italic"><span style="color: #6F6450; font-size: 15px; font-family: Cinzel, serif; letter-spacing: 2px">F</span> <span>Capitaine</span></p>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 18px 0; border-top: 1px solid #2E2A22">
-          <div style="width: 56px; display: flex; justify-content: center"><svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path transform="translate(0 0)" d="M8 1 L10 6 L15 6 L11 9.5 L12.5 15 L8 11.8 L3.5 15 L5 9.5 L1 6 L6 6 Z" fill="#D2B270"/></svg></div>
-          <p style="margin: 0; flex: 1 1 220px; font-family: Cinzel, serif; font-weight: 700; font-size: 19px; letter-spacing: 2px; color: #EADFC6">Lieutenant</p>
-          <p style="margin: 0; flex: 1 1 220px; font-style: italic"><span style="color: #6F6450; font-size: 15px; font-style: normal; font-family: Cinzel, serif; letter-spacing: 2px">M</span> <span>Mon Lieutenant</span></p>
-          <p style="margin: 0; flex: 1 1 200px; font-style: italic"><span style="color: #6F6450; font-size: 15px; font-family: Cinzel, serif; letter-spacing: 2px">F</span> <span>Lieutenant</span></p>
-        </div>
-      </div>
-    </section>
-    <section style="border: 1px solid #5A4A33; outline: 1px solid #2E2A22; outline-offset: 6px; background: #15120F; padding: 32px 36px">
-      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin-bottom: 6px">
-        <span style="font-family: 'Cinzel Decorative', serif; font-size: 26px; color: #B89A5E">III</span>
-        <h2 style="margin: 0; font-family: 'Cinzel Decorative', serif; font-size: 30px; color: #EADFC6">Sous-officiers</h2>
-      </div>
-      <p style="margin: 0 0 14px; color: #C9BDA3"><span style="font-family: Cinzel, serif; font-size: 15px; letter-spacing: 2px; color: #D2B270">CORPS D'ENCADREMENT</span> — Encadrent les opérations des Brigades Spéciales sur le terrain.</p>
-        <p style="margin: 4px 0 8px; font-size: 18px; color: #B9C9A8; background: #172015; border: 1px solid #34402B; padding: 10px 16px">Accès au rang d'Officier : uniquement sur promotion du Commandant, après candidature, puis passage par l'École des Officiers.</p>
-      <div style="display: flex; flex-direction: column">
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 18px 0; border-top: 1px solid #2E2A22">
-          <div style="width: 56px; display: flex; justify-content: center"><svg width="32" height="39" viewBox="0 0 32 39" aria-hidden="true"><path d="M4 6 L16 12 L28 6" fill="none" stroke="#D2B270" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 13 L16 19 L28 13" fill="none" stroke="#D2B270" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20 L16 26 L28 20" fill="none" stroke="#D2B270" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 27 L16 33 L28 27" fill="none" stroke="#D2B270" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <p style="margin: 0; flex: 1 1 220px; font-family: Cinzel, serif; font-weight: 700; font-size: 19px; letter-spacing: 2px; color: #EADFC6">Adjudant-Chef</p>
-          <p style="margin: 0; flex: 1 1 220px; font-style: italic"><span style="color: #6F6450; font-size: 15px; font-style: normal; font-family: Cinzel, serif; letter-spacing: 2px">M</span> <span>Mon Adjudant-Chef</span></p>
-          <p style="margin: 0; flex: 1 1 200px; font-style: italic"><span style="color: #6F6450; font-size: 15px; font-family: Cinzel, serif; letter-spacing: 2px">F</span> <span>Adjudant-Chef</span></p>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 18px 0; border-top: 1px solid #2E2A22">
-          <div style="width: 56px; display: flex; justify-content: center"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6 L16 12 L28 6" fill="none" stroke="#D2B270" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 13 L16 19 L28 13" fill="none" stroke="#D2B270" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20 L16 26 L28 20" fill="none" stroke="#D2B270" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <p style="margin: 0; flex: 1 1 220px; font-family: Cinzel, serif; font-weight: 700; font-size: 19px; letter-spacing: 2px; color: #EADFC6">Adjudant</p>
-          <p style="margin: 0; flex: 1 1 220px; font-style: italic"><span style="color: #6F6450; font-size: 15px; font-style: normal; font-family: Cinzel, serif; letter-spacing: 2px">M</span> <span>Mon Adjudant</span></p>
-          <p style="margin: 0; flex: 1 1 200px; font-style: italic"><span style="color: #6F6450; font-size: 15px; font-family: Cinzel, serif; letter-spacing: 2px">F</span> <span>Adjudant</span></p>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 18px 0; border-top: 1px solid #2E2A22">
-          <div style="width: 56px; display: flex; justify-content: center"><svg width="32" height="25" viewBox="0 0 32 25" aria-hidden="true"><path d="M4 6 L16 12 L28 6" fill="none" stroke="#D2B270" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 13 L16 19 L28 13" fill="none" stroke="#D2B270" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <p style="margin: 0; flex: 1 1 220px; font-family: Cinzel, serif; font-weight: 700; font-size: 19px; letter-spacing: 2px; color: #EADFC6">Sergent-Chef</p>
-          <p style="margin: 0; flex: 1 1 220px; font-style: italic"><span style="color: #6F6450; font-size: 15px; font-style: normal; font-family: Cinzel, serif; letter-spacing: 2px">M</span> <span>Chef</span></p>
-          <p style="margin: 0; flex: 1 1 200px; font-style: italic"><span style="color: #6F6450; font-size: 15px; font-family: Cinzel, serif; letter-spacing: 2px">F</span> <span>Cheffe</span></p>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 18px 0; border-top: 1px solid #2E2A22">
-          <div style="width: 56px; display: flex; justify-content: center"><svg width="32" height="18" viewBox="0 0 32 18" aria-hidden="true"><path d="M4 6 L16 12 L28 6" fill="none" stroke="#D2B270" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <p style="margin: 0; flex: 1 1 220px; font-family: Cinzel, serif; font-weight: 700; font-size: 19px; letter-spacing: 2px; color: #EADFC6">Sergent</p>
-          <p style="margin: 0; flex: 1 1 220px; font-style: italic"><span style="color: #6F6450; font-size: 15px; font-style: normal; font-family: Cinzel, serif; letter-spacing: 2px">M / F</span> <span>Sergent</span></p>
-          <p style="margin: 0; flex: 1 1 200px; font-style: italic"></p>
-        </div>
-      </div>
-    </section>
-    <section style="border: 1px solid #5A4A33; outline: 1px solid #2E2A22; outline-offset: 6px; background: #15120F; padding: 32px 36px">
-      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin-bottom: 6px">
-        <span style="font-family: 'Cinzel Decorative', serif; font-size: 26px; color: #B89A5E">IV</span>
-        <h2 style="margin: 0; font-family: 'Cinzel Decorative', serif; font-size: 30px; color: #EADFC6">Hommes du rang</h2>
-      </div>
-      <p style="margin: 0 0 14px; color: #C9BDA3"><span style="font-family: Cinzel, serif; font-size: 15px; letter-spacing: 2px; color: #D2B270">CORPS D'APPLICATION</span> — Opèrent sur le terrain : les premiers maillons de la hiérarchie.</p>
-        <p style="margin: 4px 0 8px; font-size: 18px; color: #B9C9A8; background: #172015; border: 1px solid #34402B; padding: 10px 16px">Accès Sous-officier : après un travail exemplaire sur le terrain, une réputation fiable et des compétences d'encadrement, puis passage par l'École des Sous-officiers.</p>
-      <div style="display: flex; flex-direction: column">
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 18px 0; border-top: 1px solid #2E2A22">
-          <div style="width: 56px; display: flex; justify-content: center"><svg width="32" height="25" viewBox="0 0 32 25" aria-hidden="true"><path d="M4 6 L16 12 L28 6" fill="none" stroke="#D2B270" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 13 L16 19 L28 13" fill="none" stroke="#D2B270" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <p style="margin: 0; flex: 1 1 220px; font-family: Cinzel, serif; font-weight: 700; font-size: 19px; letter-spacing: 2px; color: #EADFC6">Caporal-Chef</p>
-          <p style="margin: 0; flex: 1 1 220px; font-style: italic"><span style="color: #6F6450; font-size: 15px; font-style: normal; font-family: Cinzel, serif; letter-spacing: 2px">M / F</span> <span>Caporal-Chef</span></p>
-          <p style="margin: 0; flex: 1 1 200px; font-style: italic"></p>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 18px 0; border-top: 1px solid #2E2A22">
-          <div style="width: 56px; display: flex; justify-content: center"><svg width="32" height="18" viewBox="0 0 32 18" aria-hidden="true"><path d="M4 6 L16 12 L28 6" fill="none" stroke="#D2B270" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <p style="margin: 0; flex: 1 1 220px; font-family: Cinzel, serif; font-weight: 700; font-size: 19px; letter-spacing: 2px; color: #EADFC6">Caporal</p>
-          <p style="margin: 0; flex: 1 1 220px; font-style: italic"><span style="color: #6F6450; font-size: 15px; font-style: normal; font-family: Cinzel, serif; letter-spacing: 2px">M / F</span> <span>Caporal</span></p>
-          <p style="margin: 0; flex: 1 1 200px; font-style: italic"></p>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 18px 0; border-top: 1px solid #2E2A22">
-          <div style="width: 56px; display: flex; justify-content: center"><span style="width: 22px; height: 3px; background: #D2B270; display: block"></span></div>
-          <p style="margin: 0; flex: 1 1 220px; font-family: Cinzel, serif; font-weight: 700; font-size: 19px; letter-spacing: 2px; color: #EADFC6">Soldat de 1ʳᵉ classe</p>
-          <p style="margin: 0; flex: 1 1 220px; font-style: italic"><span style="color: #6F6450; font-size: 15px; font-style: normal; font-family: Cinzel, serif; letter-spacing: 2px">M / F</span> <span>Première Classe</span></p>
-          <p style="margin: 0; flex: 1 1 200px; font-style: italic"></p>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 18px 0; border-top: 1px solid #2E2A22">
-          <div style="width: 56px; display: flex; justify-content: center"><span style="width: 10px; height: 10px; border: 2px solid #D2B270; display: block; transform: rotate(45deg)"></span></div>
-          <p style="margin: 0; flex: 1 1 220px; font-family: Cinzel, serif; font-weight: 700; font-size: 19px; letter-spacing: 2px; color: #EADFC6">Soldat</p>
-          <p style="margin: 0; flex: 1 1 220px; font-style: italic"><span style="color: #6F6450; font-size: 15px; font-style: normal; font-family: Cinzel, serif; letter-spacing: 2px">M / F</span> <span>Soldat</span></p>
-          <p style="margin: 0; flex: 1 1 200px; font-style: italic"></p>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 18px 0; border-top: 1px solid #2E2A22">
-          <div style="width: 56px; display: flex; justify-content: center"><span style="width: 10px; height: 10px; border: 2px solid #6F6450; display: block; transform: rotate(45deg)"></span></div>
-          <p style="margin: 0; flex: 1 1 220px; font-family: Cinzel, serif; font-weight: 700; font-size: 19px; letter-spacing: 2px; color: #EADFC6">Recrue</p>
-          <p style="margin: 0; flex: 1 1 220px; font-style: italic"><span style="color: #6F6450; font-size: 15px; font-style: normal; font-family: Cinzel, serif; letter-spacing: 2px">M / F</span> <span>Recrue</span></p>
-          <p style="margin: 0; flex: 1 1 200px; font-style: italic"></p>
-        </div>
-      </div>
-    </section>
-    <section style="border: 1px solid #5A4A33; outline: 1px solid #2E2A22; outline-offset: 6px; background: #15120F; padding: 32px 36px">
-      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin-bottom: 6px">
-        <span style="font-family: 'Cinzel Decorative', serif; font-size: 26px; color: #B89A5E">—</span>
-        <h2 style="margin: 0; font-family: 'Cinzel Decorative', serif; font-size: 30px; color: #EADFC6">Externes</h2>
-      </div>
-      <p style="margin: 0 0 14px; color: #C9BDA3"><span style="font-family: Cinzel, serif; font-size: 15px; letter-spacing: 2px; color: #D2B270">EN ATTENTE DE FORMATION</span> — Phases 1, 2, 3 et 4.</p>
-      <div style="display: flex; flex-direction: column">
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 18px 0; border-top: 1px solid #2E2A22">
-          <div style="width: 56px; display: flex; justify-content: center"><span style="width: 10px; height: 10px; border: 2px dashed #6F6450; display: block; border-radius: 50%"></span></div>
-          <p style="margin: 0; flex: 1 1 220px; font-family: Cinzel, serif; font-weight: 700; font-size: 19px; letter-spacing: 2px; color: #EADFC6">Cadet</p>
-          <p style="margin: 0; flex: 1 1 220px; font-style: italic"><span style="color: #6F6450; font-size: 15px; font-style: normal; font-family: Cinzel, serif; letter-spacing: 2px">M / F</span> <span>Cadet</span></p>
-          <p style="margin: 0; flex: 1 1 200px; font-style: italic"></p>
-        </div>
-      </div>
-    </section>
+  <section style="max-width: 1160px; margin: 0 auto; padding: 32px 4% 0">
+    <div style="display: flex; flex-wrap: wrap; gap: 14px">
+      <div style="flex: 1 1 260px; box-sizing: border-box; background: #1B3426; border: 1px solid #3E5E48; border-top: 3px solid #D9B866; padding: 16px 18px"><p style="margin: 0 0 4px; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 17px; color: #D9B866">Le salut</p><p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; color: #F1EAD8">« Mes respects, … » est dû à tout Sous-officier et au-delà.</p></div>
+      <div style="flex: 1 1 260px; box-sizing: border-box; background: #1B3426; border: 1px solid #3E5E48; border-top: 3px solid #D9B866; padding: 16px 18px"><p style="margin: 0 0 4px; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 17px; color: #D9B866">Le « Mon »</p><p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; color: #F1EAD8">À partir d’Adjudant, seulement si le gradé est votre supérieur et qu’il s’agit d’un homme.</p></div>
+      <div style="flex: 1 1 260px; box-sizing: border-box; background: #1B3426; border: 1px solid #3E5E48; border-top: 3px solid #D9B866; padding: 16px 18px"><p style="margin: 0 0 4px; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 17px; color: #D9B866">Légende</p><p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; color: #F1EAD8">M : masculin · F : féminin. « Identique » : même appellation pour tous.</p></div>
     </div>
-  </div>
+    <section style="background: #1B3426; border: 1px solid #3E5E48; border-top: 5px solid #8FC49A; padding: 22px 24px; margin-top: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; border-bottom: 1px solid #3E5E48; padding-bottom: 10px">
+        <span style="font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 26px; color: #D9B866">I</span>
+        <h2 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 26px; color: #F1EAD8">Officier de commandement</h2>
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 18px; color: #C7D2BF">Corps de conception et de direction — Commande les Brigades Spéciales dans leur ensemble.</span>
+      </div>
+      <div style="overflow-x: auto">
+        <table style="width: 100%; min-width: 560px; border-collapse: collapse; table-layout: fixed; margin-top: 6px"><colgroup><col style="width: 90px"><col style="width: 30%"><col><col></colgroup>
+          <thead><tr><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866; text-align: center">Insigne</th><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866">Grade</th><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866">Appellation (M)</th><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866">Appellation (F)</th></tr></thead>
+          <tbody><tr><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: center"><svg width="60" height="18" viewBox="0 0 60 18" aria-hidden="true"><g transform="translate(0 0)"><path d="M9 1 L11.2 6.6 L17 7 L12.5 10.8 L14 16.6 L9 13.4 L4 16.6 L5.5 10.8 L1 7 L6.8 6.6 Z" fill="#D9B866"/></g><g transform="translate(20 0)"><path d="M9 1 L11.2 6.6 L17 7 L12.5 10.8 L14 16.6 L9 13.4 L4 16.6 L5.5 10.8 L1 7 L6.8 6.6 Z" fill="#D9B866"/></g><g transform="translate(40 0)"><path d="M9 1 L11.2 6.6 L17 7 L12.5 10.8 L14 16.6 L9 13.4 L4 16.6 L5.5 10.8 L1 7 L6.8 6.6 Z" fill="#D9B866"/></g></svg></td><th scope="row" style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: left; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 19px">Commandant</th><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic">Mon Commandant</td><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic">Commandant</td></tr></tbody>
+        </table>
+      </div>
+      
+    </section>
+    <section style="background: #1B3426; border: 1px solid #3E5E48; border-top: 5px solid #8FC49A; padding: 22px 24px; margin-top: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; border-bottom: 1px solid #3E5E48; padding-bottom: 10px">
+        <span style="font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 26px; color: #D9B866">II</span>
+        <h2 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 26px; color: #F1EAD8">Officiers</h2>
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 18px; color: #C7D2BF">Corps de gestion — Supervisent la division qui leur est assignée ou assistent le Commandant.</span>
+      </div>
+      <div style="overflow-x: auto">
+        <table style="width: 100%; min-width: 560px; border-collapse: collapse; table-layout: fixed; margin-top: 6px"><colgroup><col style="width: 90px"><col style="width: 30%"><col><col></colgroup>
+          <thead><tr><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866; text-align: center">Insigne</th><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866">Grade</th><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866">Appellation (M)</th><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866">Appellation (F)</th></tr></thead>
+          <tbody><tr><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: center"><svg width="40" height="18" viewBox="0 0 40 18" aria-hidden="true"><g transform="translate(0 0)"><path d="M9 1 L11.2 6.6 L17 7 L12.5 10.8 L14 16.6 L9 13.4 L4 16.6 L5.5 10.8 L1 7 L6.8 6.6 Z" fill="#D9B866"/></g><g transform="translate(20 0)"><path d="M9 1 L11.2 6.6 L17 7 L12.5 10.8 L14 16.6 L9 13.4 L4 16.6 L5.5 10.8 L1 7 L6.8 6.6 Z" fill="#D9B866"/></g></svg></td><th scope="row" style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: left; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 19px">Capitaine</th><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic">Mon Capitaine</td><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic">Capitaine</td></tr><tr><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: center"><svg width="20" height="18" viewBox="0 0 20 18" aria-hidden="true"><g transform="translate(0 0)"><path d="M9 1 L11.2 6.6 L17 7 L12.5 10.8 L14 16.6 L9 13.4 L4 16.6 L5.5 10.8 L1 7 L6.8 6.6 Z" fill="#D9B866"/></g></svg></td><th scope="row" style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: left; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 19px">Lieutenant</th><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic">Mon Lieutenant</td><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic">Lieutenant</td></tr></tbody>
+        </table>
+      </div>
+      <p style="margin: 14px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; color: #8FC49A"><span aria-hidden="true">➜ </span>Détails complets : Titre III du Manuel de la Brigade Spéciale.</p>
+    </section>
+    <section style="background: #1B3426; border: 1px solid #3E5E48; border-top: 5px solid #8FC49A; padding: 22px 24px; margin-top: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; border-bottom: 1px solid #3E5E48; padding-bottom: 10px">
+        <span style="font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 26px; color: #D9B866">III</span>
+        <h2 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 26px; color: #F1EAD8">Sous-officiers</h2>
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 18px; color: #C7D2BF">Corps d’encadrement — Encadrent les opérations des Brigades Spéciales sur le terrain.</span>
+      </div>
+      <div style="overflow-x: auto">
+        <table style="width: 100%; min-width: 560px; border-collapse: collapse; table-layout: fixed; margin-top: 6px"><colgroup><col style="width: 90px"><col style="width: 30%"><col><col></colgroup>
+          <thead><tr><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866; text-align: center">Insigne</th><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866">Grade</th><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866">Appellation (M)</th><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866">Appellation (F)</th></tr></thead>
+          <tbody><tr><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: center"><svg width="30" height="44" viewBox="0 0 30 44" aria-hidden="true"><path d="M3 3 L15 11 L27 3" fill="none" stroke="#D9B866" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12 L15 20 L27 12" fill="none" stroke="#D9B866" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 21 L15 29 L27 21" fill="none" stroke="#D9B866" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 30 L15 38 L27 30" fill="none" stroke="#D9B866" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><th scope="row" style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: left; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 19px">Adjudant-Chef</th><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic">Mon Adjudant-Chef</td><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic">Adjudant-Chef</td></tr><tr><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: center"><svg width="30" height="35" viewBox="0 0 30 35" aria-hidden="true"><path d="M3 3 L15 11 L27 3" fill="none" stroke="#D9B866" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12 L15 20 L27 12" fill="none" stroke="#D9B866" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 21 L15 29 L27 21" fill="none" stroke="#D9B866" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><th scope="row" style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: left; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 19px">Adjudant</th><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic">Mon Adjudant</td><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic">Adjudant</td></tr><tr><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: center"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="M3 3 L15 11 L27 3" fill="none" stroke="#D9B866" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12 L15 20 L27 12" fill="none" stroke="#D9B866" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><th scope="row" style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: left; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 19px">Sergent-Chef</th><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic">Chef</td><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic">Cheffe</td></tr><tr><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: center"><svg width="30" height="17" viewBox="0 0 30 17" aria-hidden="true"><path d="M3 3 L15 11 L27 3" fill="none" stroke="#D9B866" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><th scope="row" style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: left; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 19px">Sergent</th><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic">Sergent</td><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic; color: #C7D2BF">identique</td></tr></tbody>
+        </table>
+      </div>
+      <p style="margin: 14px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; color: #8FC49A"><span aria-hidden="true">➜ </span>Accès au rang d’Officier : uniquement sur promotion du Commandant, après candidature, puis passage par l’École des Officiers.</p>
+    </section>
+    <section style="background: #1B3426; border: 1px solid #3E5E48; border-top: 5px solid #8FC49A; padding: 22px 24px; margin-top: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; border-bottom: 1px solid #3E5E48; padding-bottom: 10px">
+        <span style="font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 26px; color: #D9B866">IV</span>
+        <h2 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 26px; color: #F1EAD8">Hommes du rang</h2>
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 18px; color: #C7D2BF">Corps d’application — Opèrent sur le terrain : les premiers maillons de la hiérarchie.</span>
+      </div>
+      <div style="overflow-x: auto">
+        <table style="width: 100%; min-width: 560px; border-collapse: collapse; table-layout: fixed; margin-top: 6px"><colgroup><col style="width: 90px"><col style="width: 30%"><col><col></colgroup>
+          <thead><tr><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866; text-align: center">Insigne</th><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866">Grade</th><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866">Appellation (M)</th><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866">Appellation (F)</th></tr></thead>
+          <tbody><tr><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: center"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="M3 3 L15 11 L27 3" fill="none" stroke="#D9B866" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12 L15 20 L27 12" fill="none" stroke="#D9B866" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><th scope="row" style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: left; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 19px">Caporal-Chef</th><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic">Caporal-Chef</td><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic; color: #C7D2BF">identique</td></tr><tr><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: center"><svg width="30" height="17" viewBox="0 0 30 17" aria-hidden="true"><path d="M3 3 L15 11 L27 3" fill="none" stroke="#D9B866" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td><th scope="row" style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: left; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 19px">Caporal</th><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic">Caporal</td><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic; color: #C7D2BF">identique</td></tr><tr><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: center"><svg width="28" height="10" viewBox="0 0 28 10" aria-hidden="true"><rect x="2" y="3" width="24" height="4" fill="#D9B866"/></svg></td><th scope="row" style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: left; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 19px">Soldat de 1ʳᵉ classe</th><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic">Première Classe</td><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic; color: #C7D2BF">identique</td></tr><tr><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: center"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18 10 L10 18 L2 10 Z" fill="none" stroke="#D9B866" stroke-width="2.4"/></svg></td><th scope="row" style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: left; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 19px">Soldat</th><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic">Soldat</td><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic; color: #C7D2BF">identique</td></tr><tr><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: center"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18 10 L10 18 L2 10 Z" fill="none" stroke="#C7D2BF" stroke-width="1.8" stroke-dasharray="3 2"/></svg></td><th scope="row" style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: left; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 19px">Recrue</th><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic">Recrue</td><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic; color: #C7D2BF">identique</td></tr></tbody>
+        </table>
+      </div>
+      <p style="margin: 14px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; color: #8FC49A"><span aria-hidden="true">➜ </span>Accès Sous-officier : après un travail exemplaire sur le terrain, une réputation fiable et des compétences d’encadrement, puis passage par l’École des Sous-officiers.</p>
+    </section>
+    <section style="background: #1B3426; border: 1px solid #3E5E48; border-top: 5px solid #8FC49A; padding: 22px 24px; margin-top: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; border-bottom: 1px solid #3E5E48; padding-bottom: 10px">
+        <span style="font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 26px; color: #D9B866">—</span>
+        <h2 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 26px; color: #F1EAD8">Externes</h2>
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 18px; color: #C7D2BF">En attente de formation — Phases 1, 2, 3 et 4.</span>
+      </div>
+      <div style="overflow-x: auto">
+        <table style="width: 100%; min-width: 560px; border-collapse: collapse; table-layout: fixed; margin-top: 6px"><colgroup><col style="width: 90px"><col style="width: 30%"><col><col></colgroup>
+          <thead><tr><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866; text-align: center">Insigne</th><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866">Grade</th><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866">Appellation (M)</th><th style="padding: 8px 12px; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #D9B866; border-bottom: 2px solid #D9B866">Appellation (F)</th></tr></thead>
+          <tbody><tr><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: center"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#C7D2BF" stroke-width="1.8" stroke-dasharray="3 2"/></svg></td><th scope="row" style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; text-align: left; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 19px">Cadet</th><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic">Cadet</td><td style="padding: 12px 12px; border-bottom: 1px solid #3E5E48; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F1EAD8; vertical-align: middle; font-style: italic; color: #C7D2BF">identique</td></tr></tbody>
+        </table>
+      </div>
+      
+    </section>
 
-  <footer style="padding: 32px 5%; display: flex; flex-direction: column; align-items: center; gap: 12px; border-top: 1px solid #3A3127">
-    <img src="logo.png" alt="Emblème des Brigades Spéciales" style="width: 64px; height: 64px; object-fit: contain; display: block">
-    <p style="margin: 0; font-size: 16px; color: #A8916A">Documentation Officielle - Brigade Spéciale</p>
+  </section>
+  <footer style="margin-top: 56px; background: #1B3426; border-top: 1px solid #3E5E48; padding: 26px 4%; text-align: center">
+    <img src="logo-or-vert.png" alt="Emblème des Brigades Spéciales" style="width: 52px; height: 52px; object-fit: contain; display: block; margin: 0 auto 6px">
+    <p style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 16px; letter-spacing: 1px; color: #F1EAD8">Documentation Officielle - Brigade Spéciale</p>
   </footer>
 </div>
 </body>
