@@ -1,0 +1,116 @@
+rules_version = '2';
+// Règles de sécurité du site des Brigades Spéciales.
+// À coller dans Firebase › Firestore Database › Règles, puis « Publier ».
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function connecte() { return request.auth != null; }
+    function aFiche() { return connecte() && exists(/databases/$(db)/documents/membres/$(request.auth.uid)); }
+    function fiche() { return get(/databases/$(db)/documents/membres/$(request.auth.uid)).data; }
+    // Le gérant du site : un seul compte, désigné une fois pour toutes dans config/site.
+    function gerant() {
+      return connecte()
+        && exists(/databases/$(db)/documents/config/site)
+        && get(/databases/$(db)/documents/config/site).data.gerant == request.auth.uid;
+    }
+    // Membre actif des Brigades Spéciales (les civils invités n'en font jamais partie).
+    function membre() { return gerant() || (aFiche() && fiche().actif == true && fiche().get('type', 'bs') == 'bs'); }
+    // Commandement : officiers qui lisent tous les rapports et émettent les ordres (et le gérant).
+    function admin() { return gerant() || (membre() && fiche().get('role', 'membre') == 'commandement'); }
+
+    // Désignation du gérant : créée une seule fois, à l'activation du compte « gerant ».
+    // Personne ne peut ensuite la modifier ni la supprimer depuis le site.
+    match /config/site {
+      allow read: if true;
+      allow create: if connecte()
+        && request.auth.token.email == 'gerant@brigade-speciale.fr'
+        && request.resource.data.gerant == request.auth.uid
+        && request.resource.data.keys().hasOnly(['gerant', 'creeLe']);
+    }
+
+    // Comptes : lisibles par les membres, créés et gérés UNIQUEMENT par le gérant.
+    match /membres/{uid} {
+      allow read: if membre() || (connecte() && request.auth.uid == uid);
+      allow create, delete: if gerant();
+      allow update: if gerant()
+        || (connecte() && request.auth.uid == uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['doitChangerMdp'])
+            && request.resource.data.doitChangerMdp == false);
+    }
+
+    // Missives : visibles uniquement par leurs participants.
+    match /missives/{id} {
+      allow read: if membre() && request.auth.uid in resource.data.participants;
+      allow create: if membre()
+        && request.resource.data.auteur == request.auth.uid
+        && request.auth.uid in request.resource.data.participants
+        && request.resource.data.participants.size() >= 2
+        && request.resource.data.participants.size() <= 30
+        && request.resource.data.objet is string
+        && request.resource.data.objet.size() <= 140
+        && request.resource.data.statut == 'en_cours';
+      allow update: if membre()
+        && request.auth.uid in resource.data.participants
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['statut', 'majLe', 'dernier', 'dernierAuteur'])
+        && request.resource.data.statut in ['en_cours', 'terminee'];
+
+      match /messages/{mid} {
+        function participant() {
+          return request.auth.uid in get(/databases/$(db)/documents/missives/$(id)).data.participants;
+        }
+        allow read: if membre() && participant();
+        allow create: if membre() && participant()
+          && request.resource.data.auteur == request.auth.uid
+          && request.resource.data.texte is string
+          && request.resource.data.texte.size() > 0
+          && request.resource.data.texte.size() <= 5000;
+      }
+    }
+    // Rapports : l'auteur voit les siens, le Commandement voit tout et les annote.
+    match /rapports/{id} {
+      allow read: if admin() || (membre() && resource.data.auteur == request.auth.uid);
+      allow create: if membre()
+        && request.resource.data.auteur == request.auth.uid
+        && request.resource.data.statut == 'soumis'
+        && request.resource.data.commentaire == ''
+        && request.resource.data.titre is string && request.resource.data.titre.size() <= 140
+        && request.resource.data.contenu is string && request.resource.data.contenu.size() <= 10000;
+      allow update: if admin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['statut', 'commentaire', 'luPar', 'majLe'])
+        && request.resource.data.statut in ['soumis', 'lu'];
+      allow delete: if admin();
+    }
+
+    // Ordres de mission : émis par le Commandement, visibles par les membres assignés.
+    match /ordres/{id} {
+      allow read: if admin() || (membre() && request.auth.uid in resource.data.assignes);
+      allow create, delete: if admin();
+      allow update: if (admin()
+          || (membre() && request.auth.uid in resource.data.assignes
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['statut', 'majLe', 'majPar'])))
+        && request.resource.data.statut in ['a_faire', 'en_cours', 'terminee'];
+    }
+
+    // Dossiers : consultables et alimentés par tous les membres actifs.
+    match /dossiers/{id} {
+      allow read: if membre();
+      allow create: if membre()
+        && request.resource.data.creePar == request.auth.uid
+        && request.resource.data.nom is string && request.resource.data.nom.size() > 0;
+      allow update: if membre() && (
+          ((admin() || resource.data.creePar == request.auth.uid)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nom', 'alias', 'statut', 'infractions', 'description', 'majLe', 'majPar']))
+          || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['majLe', 'majPar']));
+      allow delete: if admin();
+
+      match /notes/{nid} {
+        allow read: if membre();
+        allow create: if membre()
+          && request.resource.data.auteur == request.auth.uid
+          && request.resource.data.texte is string
+          && request.resource.data.texte.size() > 0 && request.resource.data.texte.size() <= 3000;
+        allow delete: if admin();
+      }
+    }
+  }
+}

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr" data-acces="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Missives — Brigades Spéciales</title>
+<style>html{background:#12241A}html.verrou body{visibility:hidden}html.verrou-echec body{visibility:visible}html.verrou-echec body>*{display:none!important}html.verrou-echec body::after{content:"Impossible de vérifier ton accès. Vérifie ta connexion internet, puis recharge la page.";display:block;max-width:520px;margin:22vh auto 0;padding:0 6%;font:18px/1.6 Georgia,serif;color:#F1EAD8;text-align:center}</style>
+<script>document.documentElement.classList.add("verrou");setTimeout(function(){var h=document.documentElement;if(h.classList.contains("verrou"))h.classList.add("verrou-echec")},15000);</script>
+<link rel="icon" href="logo-or-vert.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#12241A;color:#F1EAD8}
+a{color:#8FC49A}a:hover{color:#D9B866}
+summary::-webkit-details-marker{display:none}
+details .lbl::after{content:"Ouvrir +"}
+details[open] .lbl::after{content:"Fermer −"}
+[hidden]{display:none!important}
+a:focus-visible,summary:focus-visible{outline:3px solid #D9B866;outline-offset:3px}
+.session{max-width:1160px;margin:0 auto;padding:8px 4% 0;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px 12px;font-family:'Source Serif 4',Georgia,serif;font-size:15px;color:#C7D2BF}
+.session strong{color:#F6EFDD;font-weight:600}
+.session .puce{font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:2px 9px;border:1px solid #8FC49A;color:#8FC49A}
+.session .puce.civil{border-color:#C7D2BF;color:#C7D2BF}
+.session button{font:600 14px 'Source Serif 4',Georgia,serif;color:#D9B866;background:transparent;border:1px solid #D9B866;padding:5px 12px;min-height:34px;cursor:pointer}
+.session button:hover{background:rgba(217,184,102,0.12)}
+</style>
+<link rel="stylesheet" href="bs-membres.css">
+</head>
+<body>
+<div style="color: #F1EAD8">
+  <header style="background: #1B3426; border-bottom: 1px solid #3E5E48">
+    <div id="session" class="session" hidden aria-live="polite"></div>
+    <div style="max-width: 1160px; margin: 0 auto; padding: 8px 4%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px">
+      <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #F1EAD8">
+        <img src="logo-or-vert.png" alt="Emblème des Brigades Spéciales" style="width: 44px; height: 44px; object-fit: contain; display: block">
+        <span style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 700">Brigades Spéciales</span>
+      </a>
+      <nav aria-label="Pages du site" style="display: flex; flex-wrap: wrap; gap: 0 4px"><a href="index.html" style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #F1EAD8; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Accueil</a><a href="hierarchie.html" style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #F1EAD8; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Hiérarchie</a><a href="structure.html" style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #F1EAD8; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Structure</a><a href="equipements.html" style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #F1EAD8; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Équipements</a><a href="registre.html" style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #F1EAD8; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Registre</a><a href="missives.html" data-bs hidden aria-current="page" style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #F1EAD8; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; box-shadow: inset 0 -2px 0 #D9B866">Espace membres</a><a href="admin.html" data-gerant hidden style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #D9B866; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true">✦</span>Staff</a></nav>
+    </div>
+  </header>
+  <div class="zone">
+    <p style="margin: 6px 0 4px; font-family: 'Source Serif 4', Georgia, serif; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #D9B866">Espace membres</p>
+    <nav class="sections" aria-label="Sections de l’espace membres"><a class="section" href="missives.html" aria-current="page">Missives</a><a class="section" href="rapports.html">Rapports</a><a class="section" href="ordres.html">Ordres de mission</a><a class="section" href="dossiers.html">Dossiers</a></nav>
+
+    <div id="app">
+      <div class="onglets" role="tablist" aria-label="Missives">
+        <button class="onglet" role="tab" id="t-en_cours" aria-selected="true" data-vue="en_cours">En cours <span id="n-en_cours"></span></button>
+        <button class="onglet" role="tab" id="t-terminee" aria-selected="false" data-vue="terminee">Terminées <span id="n-terminee"></span></button>
+        <button class="onglet" role="tab" id="t-nouvelle" aria-selected="false" data-vue="nouvelle">✚ Nouvelle missive</button>
+      </div>
+      <div id="vue-liste" class="grille">
+        <div class="liste" id="liste" aria-label="Liste des missives"></div>
+        <section class="detail panel" id="detail" aria-live="polite"><p class="muted">Choisis une missive dans la liste.</p></section>
+      </div>
+      <form id="vue-nouvelle" class="panel" style="margin-top: 18px" hidden novalidate>
+        <h2>Nouvelle missive</h2>
+        <div id="msg-nouvelle" role="alert"></div>
+        <div class="champ"><label for="objet">Objet</label><input id="objet" maxlength="140" required></div>
+        <fieldset class="champ" style="border: 0; padding: 0; margin: 0 0 16px">
+          <legend style="font-family: 'Source Serif 4', Georgia, serif; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: #D9B866; margin-bottom: 6px">Destinataires</legend>
+          <div class="destinataires" id="destinataires"></div>
+        </fieldset>
+        <div class="champ"><label for="texte">Message</label><textarea id="texte" maxlength="5000" required></textarea></div>
+        <button class="btn" type="submit">Envoyer la missive</button>
+      </form>
+    </div>
+  </div>
+  <footer style="margin-top: 56px; background: #1B3426; border-top: 1px solid #3E5E48; padding: 26px 4%; text-align: center">
+    <img src="logo-or-vert.png" alt="Emblème des Brigades Spéciales" style="width: 52px; height: 52px; object-fit: contain; display: block; margin: 0 auto 6px">
+    <p style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 16px; letter-spacing: 1px; color: #F1EAD8">Documentation Officielle - Brigade Spéciale</p>
+  </footer>
+</div>
+<script type="module">
+
+import { configOK, db, el, garder, dateCourte, afficherErreurConfig } from "./bs-membres.js";
+import { collection, doc, getDocs, addDoc, updateDoc, query, where, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+if (!configOK) { afficherErreurConfig(document.getElementById("app")); }
+else {
+  const s = await garder("bs");
+  const { user } = s;
+  const moi = user.uid;
+  const membres = {};
+  (await getDocs(collection(db, "membres"))).forEach((d) => { membres[d.id] = d.data(); });
+  const nom = (uid) => { const m = membres[uid]; return m ? `${m.grade ? m.grade + " " : ""}${m.nom}` : "Membre inconnu"; };
+
+  let vue = "en_cours", missives = [], choisie = null, stopFil = null;
+  const liste = document.getElementById("liste"), detail = document.getElementById("detail");
+
+  function changerVue(v) {
+    vue = v;
+    document.querySelectorAll(".onglet").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.vue === v)));
+    document.getElementById("vue-liste").hidden = v === "nouvelle";
+    document.getElementById("vue-nouvelle").hidden = v !== "nouvelle";
+    if (v === "nouvelle") { document.getElementById("objet").focus(); return; }
+    const m = missives.find((x) => x.id === choisie);
+    if (!m || m.statut !== v) {
+      if (stopFil) { stopFil(); stopFil = null; }
+      choisie = null;
+      detail.replaceChildren(el("p", { class: "muted" }, "Choisis une missive dans la liste."));
+    }
+    rendreListe();
+  }
+  document.querySelectorAll(".onglet").forEach((b) => b.addEventListener("click", () => changerVue(b.dataset.vue)));
+
+  function rendreListe() {
+    const n = { en_cours: 0, terminee: 0 };
+    missives.forEach((m) => { n[m.statut] = (n[m.statut] || 0) + 1; });
+    document.getElementById("n-en_cours").textContent = `(${n.en_cours})`;
+    document.getElementById("n-terminee").textContent = `(${n.terminee})`;
+    const visibles = missives.filter((m) => m.statut === vue);
+    if (!visibles.length) {
+      liste.replaceChildren(el("p", { class: "vide" }, vue === "en_cours" ? "Aucune missive en cours." : "Aucune missive terminée."));
+      return;
+    }
+    liste.replaceChildren(...visibles.map((m) => el("button", {
+      type: "button", class: "item", "aria-current": String(choisie === m.id), onclick: () => ouvrir(m.id) },
+      el("span", { class: "objet" }, m.objet || "(sans objet)"),
+      el("span", { class: "qui" }, m.participants.filter((p) => p !== moi).map(nom).join(", ")),
+      m.dernier ? el("span", { class: "extrait" }, `${m.dernierAuteur === moi ? "Toi" : nom(m.dernierAuteur)} : ${m.dernier}`) : null,
+      el("span", { class: "date" }, dateCourte(m.majLe)))));
+  }
+
+  onSnapshot(query(collection(db, "missives"), where("participants", "array-contains", moi)), (snap) => {
+    missives = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (b.majLe?.toMillis?.() || Date.now()) - (a.majLe?.toMillis?.() || Date.now()));
+    rendreListe();
+    if (choisie) rendreEntete();
+  });
+
+  function rendreEntete() {
+    const m = missives.find((x) => x.id === choisie);
+    if (!m) return;
+    const tete = document.getElementById("entete");
+    if (!tete) return;
+    tete.replaceChildren(
+      el("div", { style: "display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px" },
+        el("h2", { style: "margin:0;flex:1 1 260px" }, m.objet || "(sans objet)"),
+        el("span", { class: `badge ${m.statut}` }, m.statut === "en_cours" ? "En cours" : "Terminée"),
+        el("button", { type: "button", class: "btn-out petit", onclick: () => basculer(m) }, m.statut === "en_cours" ? "Marquer comme terminée" : "Rouvrir")),
+      el("p", { class: "muted", style: "margin:8px 0 0;font-size:16px" }, "Participants : " + m.participants.map((p) => (p === moi ? "toi" : nom(p))).join(", ")));
+  }
+
+  async function basculer(m) {
+    await updateDoc(doc(db, "missives", m.id), { statut: m.statut === "en_cours" ? "terminee" : "en_cours", majLe: serverTimestamp() });
+  }
+
+  function ouvrir(id) {
+    choisie = id;
+    if (stopFil) stopFil();
+    const fil = el("div", { class: "fil", "aria-label": "Messages" });
+    const zone = el("textarea", { id: "reponse", maxlength: "5000", required: true });
+    const form = el("form", { novalidate: true, onsubmit: async (e) => {
+        e.preventDefault();
+        const t = zone.value.trim(); if (!t) return;
+        const b = form.querySelector("button"); b.disabled = true;
+        try {
+          await addDoc(collection(db, "missives", id, "messages"), { auteur: moi, texte: t, creeLe: serverTimestamp() });
+          const m = missives.find((x) => x.id === id);
+          await updateDoc(doc(db, "missives", id), { majLe: serverTimestamp(), dernier: t.slice(0, 140), dernierAuteur: moi, statut: m ? m.statut : "en_cours" });
+          zone.value = "";
+        } finally { b.disabled = false; }
+      } },
+      el("div", { class: "champ" }, el("label", { for: "reponse" }, "Répondre"), zone),
+      el("button", { class: "btn", type: "submit" }, "Envoyer"));
+    detail.replaceChildren(el("div", { id: "entete" }), fil, form);
+    rendreEntete(); rendreListe();
+    stopFil = onSnapshot(query(collection(db, "missives", id, "messages"), orderBy("creeLe")), (snap) => {
+      fil.replaceChildren(...snap.docs.map((d) => { const x = d.data(); return el("div", { class: "msg" + (x.auteur === moi ? " moi" : "") },
+        el("div", { class: "auteur" }, `${x.auteur === moi ? "Toi" : nom(x.auteur)} · ${dateCourte(x.creeLe)}`),
+        el("div", { class: "texte" }, x.texte)); }));
+      fil.scrollTop = fil.scrollHeight;
+    });
+  }
+
+  // Nouvelle missive
+  const dest = document.getElementById("destinataires");
+  const autres = Object.entries(membres).filter(([uid, m]) => uid !== moi && m.actif === true && (m.type || "bs") === "bs")
+    .sort((a, b) => (a[1].nom || "").localeCompare(b[1].nom || ""));
+  dest.replaceChildren(...(autres.length ? autres.map(([uid]) => el("label", {}, el("input", { type: "checkbox", value: uid }), nom(uid)))
+    : [el("p", { class: "vide" }, "Aucun autre membre actif pour l’instant.")]));
+  const fN = document.getElementById("vue-nouvelle"), mN = document.getElementById("msg-nouvelle");
+  fN.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const objet = document.getElementById("objet").value.trim(), texte = document.getElementById("texte").value.trim();
+    const choisis = [...dest.querySelectorAll("input:checked")].map((i) => i.value);
+    if (!objet || !texte || !choisis.length) { mN.className = "err"; mN.textContent = "Il faut un objet, au moins un destinataire et un message."; return; }
+    const b = fN.querySelector("button"); b.disabled = true;
+    try {
+      const ref = await addDoc(collection(db, "missives"), { objet, auteur: moi, participants: [moi, ...choisis], statut: "en_cours",
+        creeLe: serverTimestamp(), majLe: serverTimestamp(), dernier: texte.slice(0, 140), dernierAuteur: moi });
+      await addDoc(collection(db, "missives", ref.id, "messages"), { auteur: moi, texte, creeLe: serverTimestamp() });
+      fN.reset(); mN.className = ""; mN.textContent = "";
+      changerVue("en_cours"); ouvrir(ref.id);
+    } catch (err) { mN.className = "err"; mN.textContent = "Envoi impossible pour le moment."; }
+    finally { b.disabled = false; }
+  });
+}
+
+</script>
+<script type="module" src="bs-nav.js"></script>
+</body>
+</html>

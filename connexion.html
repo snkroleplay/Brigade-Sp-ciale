@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr" data-acces="public">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Accès — Brigades Spéciales</title>
+<link rel="icon" href="logo-or-vert.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#12241A;color:#F1EAD8}
+a{color:#8FC49A}a:hover{color:#D9B866}
+summary::-webkit-details-marker{display:none}
+details .lbl::after{content:"Ouvrir +"}
+details[open] .lbl::after{content:"Fermer −"}
+[hidden]{display:none!important}
+a:focus-visible,summary:focus-visible{outline:3px solid #D9B866;outline-offset:3px}
+.session{max-width:1160px;margin:0 auto;padding:8px 4% 0;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px 12px;font-family:'Source Serif 4',Georgia,serif;font-size:15px;color:#C7D2BF}
+.session strong{color:#F6EFDD;font-weight:600}
+.session .puce{font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:2px 9px;border:1px solid #8FC49A;color:#8FC49A}
+.session .puce.civil{border-color:#C7D2BF;color:#C7D2BF}
+.session button{font:600 14px 'Source Serif 4',Georgia,serif;color:#D9B866;background:transparent;border:1px solid #D9B866;padding:5px 12px;min-height:34px;cursor:pointer}
+.session button:hover{background:rgba(217,184,102,0.12)}
+</style>
+<link rel="stylesheet" href="bs-membres.css">
+</head>
+<body>
+<div style="color: #F1EAD8">
+  <header style="background: #1B3426; border-bottom: 1px solid #3E5E48">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 8px 4%; display: flex; align-items: center; min-height: 60px">
+      <span style="display: flex; align-items: center; gap: 12px; color: #F1EAD8">
+        <img src="logo-or-vert.png" alt="Emblème des Brigades Spéciales" style="width: 44px; height: 44px; object-fit: contain; display: block">
+        <span style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 700">Brigades Spéciales</span>
+      </span>
+    </div>
+  </header>
+  <main class="porte">
+    <div class="porte-tete">
+      <img src="logo-or-vert.png" alt="" class="porte-logo">
+      <p class="surtitre">Documentation officielle</p>
+      <h1>Accès au site</h1>
+      <p class="porte-intro">Le site des Brigades Spéciales est réservé aux personnes connectées. Choisis ton type de compte.</p>
+    </div>
+    <div id="app">
+      <div id="choix" class="porte-cartes">
+        <section class="panel carte-acces" aria-labelledby="t-bs">
+          <div class="carte-tete"><img src="logo-or-vert.png" alt="" class="carte-ico"><div><p class="surtitre">Membres du corps</p><h2 id="t-bs">Compte Brigade Spéciale</h2></div></div>
+          <p>Connecte-toi avec l’identifiant et le mot de passe fournis par le staff.</p>
+          <form id="f-connexion" novalidate>
+            <div id="msg-connexion" role="alert"></div>
+            <div class="champ"><label for="identifiant">Identifiant</label><input id="identifiant" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+            <div class="champ"><label for="mdp">Mot de passe</label><input id="mdp" type="password" autocomplete="current-password" required></div>
+            <button class="btn" type="submit">Se connecter</button>
+          </form>
+          <ul class="acces">
+            <li class="oui">Toute la documentation</li>
+            <li class="oui">Espace membres : missives, rapports, ordres de mission, dossiers</li>
+          </ul>
+        </section>
+        <section class="panel carte-acces civil" aria-labelledby="t-civil">
+          <div class="carte-tete"><img src="logo-creme.png" alt="" class="carte-ico"><div><p class="surtitre">Visiteurs</p><h2 id="t-civil">Compte Civil</h2></div></div>
+          <p>Tu ne fais pas partie des Brigades Spéciales ? Entre en invité, sans mot de passe.</p>
+          <form id="f-civil" novalidate>
+            <div id="msg-civil" role="alert"></div>
+            <div class="champ"><label for="c-nom">Nom de ton personnage</label><input id="c-nom" maxlength="40" autocomplete="nickname" placeholder="Facultatif"></div>
+            <button class="btn-out" type="submit">Entrer en tant que civil</button>
+          </form>
+          <ul class="acces">
+            <li class="oui">Accueil, hiérarchie et structure</li>
+            <li class="oui">Équipements et registre</li>
+            <li class="non">Pas d’accès à l’espace membres</li>
+          </ul>
+        </section>
+      </div>
+
+      <form id="f-mdp" class="panel porte-etroit" hidden novalidate>
+        <p class="surtitre">Première connexion</p>
+        <h2>Choisis ton mot de passe</h2>
+        <p>Remplace le mot de passe provisoire par un mot de passe personnel. Ne le donne à personne.</p>
+        <div id="msg-mdp" role="alert"></div>
+        <div class="champ"><label for="mdp1">Nouveau mot de passe</label><input id="mdp1" type="password" autocomplete="new-password" minlength="8" required><span class=aide>8 caractères minimum.</span></div>
+        <div class="champ"><label for="mdp2">Confirme le mot de passe</label><input id="mdp2" type="password" autocomplete="new-password" minlength="8" required></div>
+        <button class="btn" type="submit">Enregistrer et continuer</button>
+      </form>
+
+      <form id="f-gerant" class="panel porte-etroit" hidden novalidate>
+        <p class="surtitre">Compte gérant</p>
+        <h2>Active ton compte gérant</h2>
+        <p>Le compte <strong id="g-id">gerant</strong> t’est réservé. Choisis le nom affiché, ton grade et ton mot de passe : tu ne le feras qu’une fois.</p>
+        <div id="msg-gerant" role="alert"></div>
+        <div class="champ"><label for="g-nom">Nom affiché</label><input id="g-nom" maxlength="60" autocomplete="name" required></div>
+        <div class="champ"><label for="g-grade">Grade</label><select id="g-grade"><option>Commandant</option><option>Capitaine</option><option>Lieutenant</option><option>Adjudant-Chef</option><option>Adjudant</option><option>Sergent-Chef</option><option>Sergent</option><option>Caporal-Chef</option><option>Caporal</option><option>Soldat de 1ʳᵉ classe</option><option>Soldat</option><option>Recrue</option><option>Cadet</option></select></div>
+        <div class="champ"><label for="g-mdp1">Mot de passe</label><input id="g-mdp1" type="password" autocomplete="new-password" minlength="8" required><span class=aide>8 caractères minimum.</span></div>
+        <div class="champ"><label for="g-mdp2">Confirme le mot de passe</label><input id="g-mdp2" type="password" autocomplete="new-password" minlength="8" required></div>
+        <div class="actions"><button class="btn" type="submit">Activer mon compte</button><button class="btn-out" type="button" id="g-retour">Retour</button></div>
+      </form>
+
+      <section id="deja" class="panel porte-etroit" hidden>
+        <h2>Tu es déjà connecté</h2>
+        <p>Connecté en tant que <strong id="deja-qui"></strong>.</p>
+        <div class="actions"><a class="btn" id="deja-continuer" href="index.html">Continuer vers le site</a><button class="btn-out" type="button" id="deja-sortir">Changer de compte</button></div>
+      </section>
+    </div>
+  </main>
+  <footer style="margin-top: 56px; background: #1B3426; border-top: 1px solid #3E5E48; padding: 26px 4%; text-align: center">
+    <img src="logo-or-vert.png" alt="Emblème des Brigades Spéciales" style="width: 52px; height: 52px; object-fit: contain; display: block; margin: 0 auto 6px">
+    <p style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 16px; letter-spacing: 1px; color: #F1EAD8">Documentation Officielle - Brigade Spéciale</p>
+  </footer>
+</div>
+<script type="module">
+
+import { configOK, auth, db, session, oublierSession, idVersEmail, ID_GERANT, EMAIL_GERANT, PAGES_CIVIL, afficherErreurConfig } from "./bs-membres.js";
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signInAnonymously, updateProfile, updatePassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { doc, getDoc, setDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const $ = (id) => document.getElementById(id);
+const montrer = (zone, texte, ok = false) => { zone.className = ok ? "ok" : "err"; zone.textContent = texte; };
+const effacer = (zone) => { zone.className = ""; zone.textContent = ""; };
+const params = new URLSearchParams(location.search);
+const demande = params.get("retour") || "";
+const retour = /^[a-z]+\.html$/.test(demande) && demande !== "connexion.html" ? demande : "index.html";
+const retourCivil = PAGES_CIVIL.includes(retour) ? retour : "index.html";
+function vue(v) {
+  for (const id of ["choix", "f-mdp", "f-gerant", "deja"]) $(id).hidden = id !== v;
+  const champ = document.querySelector(`#${v} input`);
+  if (champ && v !== "choix") champ.focus();
+}
+
+if (!configOK) {
+  afficherErreurConfig($("app"));
+} else {
+  $("g-id").textContent = ID_GERANT;
+  if (params.has("inactif")) montrer($("msg-connexion"), "Ce compte est désactivé. Contacte le staff.");
+
+  // Quelqu'un est-il déjà connecté sur cet appareil ?
+  const s = await session();
+  if (s && s.inactif) { await signOut(auth).catch(() => {}); oublierSession(); }
+  else if (s && s.profil && s.profil.doitChangerMdp) vue("f-mdp");
+  else if (s) { $("deja-qui").textContent = s.libelle; $("deja-continuer").href = s.bs ? retour : retourCivil; vue("deja"); }
+
+  $("deja-sortir").addEventListener("click", async () => { await signOut(auth).catch(() => {}); oublierSession(); vue("choix"); });
+  $("g-retour").addEventListener("click", () => vue("choix"));
+
+  // --- Compte Brigade Spéciale
+  const fC = $("f-connexion"), mC = $("msg-connexion");
+  fC.addEventListener("submit", async (e) => {
+    e.preventDefault(); effacer(mC);
+    const id = $("identifiant").value.trim().toLowerCase(), mdp = $("mdp").value;
+    if (!id) { montrer(mC, "Indique ton identifiant."); return; }
+    const b = fC.querySelector("button"); b.disabled = true;
+    try {
+      if (id === ID_GERANT) {   // le compte gérant n'est pas encore activé : on propose l'activation
+        const cfg = await getDoc(doc(db, "config", "site")).catch(() => null);
+        if (cfg && !cfg.exists()) { vue("f-gerant"); return; }
+      }
+      if (!mdp) { montrer(mC, "Indique ton mot de passe."); return; }
+      await signInWithEmailAndPassword(auth, idVersEmail(id), mdp);
+      oublierSession();
+      const s2 = await session();
+      if (!s2 || s2.inactif) { await signOut(auth).catch(() => {}); oublierSession(); montrer(mC, "Ce compte n’est pas activé. Contacte le staff."); return; }
+      if (s2.profil.doitChangerMdp) { vue("f-mdp"); return; }
+      location.replace(s2.bs ? retour : retourCivil);
+    } catch (err) {
+      montrer(mC, ["auth/invalid-credential", "auth/wrong-password", "auth/user-not-found", "auth/invalid-email"].includes(err.code)
+        ? "Identifiant ou mot de passe incorrect."
+        : err.code === "auth/too-many-requests" ? "Trop d’essais. Réessaie dans quelques minutes."
+        : err.code === "auth/user-disabled" ? "Ce compte a été désactivé." : "Connexion impossible pour le moment.");
+    } finally { b.disabled = false; }
+  });
+
+  // --- Compte Civil (invité, sans mot de passe)
+  const fV = $("f-civil"), mV = $("msg-civil");
+  fV.addEventListener("submit", async (e) => {
+    e.preventDefault(); effacer(mV);
+    const nom = $("c-nom").value.trim().slice(0, 40);
+    const b = fV.querySelector("button"); b.disabled = true;
+    try {
+      const cred = await signInAnonymously(auth);
+      if (nom) await updateProfile(cred.user, { displayName: nom }).catch(() => {});
+      location.replace(retourCivil);
+    } catch (err) {
+      montrer(mV, ["auth/operation-not-allowed", "auth/admin-restricted-operation"].includes(err.code)
+        ? "L’accès civil n’est pas encore activé sur ce site." : "Entrée impossible pour le moment.");
+    } finally { b.disabled = false; }
+  });
+
+  // --- Premier mot de passe d'un compte créé par le staff
+  const fM = $("f-mdp"), mM = $("msg-mdp");
+  fM.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const a = $("mdp1").value, a2 = $("mdp2").value;
+    if (a.length < 8) { montrer(mM, "Le mot de passe doit faire au moins 8 caractères."); return; }
+    if (a !== a2) { montrer(mM, "Les deux mots de passe ne sont pas identiques."); return; }
+    const b = fM.querySelector("button"); b.disabled = true;
+    try {
+      await updatePassword(auth.currentUser, a);
+      await updateDoc(doc(db, "membres", auth.currentUser.uid), { doitChangerMdp: false });
+      montrer(mM, "Mot de passe enregistré. Ouverture du site…", true);
+      setTimeout(() => location.replace(retour), 700);
+    } catch (err) {
+      if (err.code === "auth/requires-recent-login") {
+        await signOut(auth).catch(() => {}); oublierSession(); vue("choix");
+        montrer(mC, "Reconnecte-toi avec ton mot de passe provisoire, puis choisis ton nouveau mot de passe.");
+      } else montrer(mM, "Impossible d’enregistrer le mot de passe.");
+    } finally { b.disabled = false; }
+  });
+
+  // --- Activation du compte gérant (une seule fois)
+  const fG = $("f-gerant"), mG = $("msg-gerant");
+  fG.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const nom = $("g-nom").value.trim(), grade = $("g-grade").value, a = $("g-mdp1").value, a2 = $("g-mdp2").value;
+    if (!nom) { montrer(mG, "Indique le nom à afficher."); return; }
+    if (a.length < 8) { montrer(mG, "Le mot de passe doit faire au moins 8 caractères."); return; }
+    if (a !== a2) { montrer(mG, "Les deux mots de passe ne sont pas identiques."); return; }
+    const b = fG.querySelector("button[type=submit]"); b.disabled = true;
+    try {
+      let cred;
+      try { cred = await createUserWithEmailAndPassword(auth, EMAIL_GERANT, a); }
+      catch (err) {
+        if (err.code !== "auth/email-already-in-use") throw err;
+        cred = await signInWithEmailAndPassword(auth, EMAIL_GERANT, a);   // reprise d'une activation interrompue
+      }
+      const uid = cred.user.uid;
+      const cfg = await getDoc(doc(db, "config", "site"));
+      if (!cfg.exists()) await setDoc(doc(db, "config", "site"), { gerant: uid, creeLe: serverTimestamp() });
+      else if (cfg.data().gerant !== uid) throw { code: "permission-denied" };
+      const fiche = await getDoc(doc(db, "membres", uid));
+      if (!fiche.exists()) await setDoc(doc(db, "membres", uid), { identifiant: ID_GERANT, email: EMAIL_GERANT, nom, grade,
+        type: "bs", role: "commandement", actif: true, doitChangerMdp: false, creeLe: serverTimestamp() });
+      oublierSession();
+      montrer(mG, "Compte gérant activé. Ouverture de l’onglet Staff…", true);
+      setTimeout(() => location.replace("admin.html"), 800);
+    } catch (err) {
+      montrer(mG, err.code === "permission-denied" ? "Le compte gérant est déjà activé : connecte-toi normalement."
+        : ["auth/invalid-credential", "auth/wrong-password"].includes(err.code) ? "Le compte gérant existe déjà avec un autre mot de passe : connecte-toi normalement."
+        : err.code === "auth/weak-password" ? "Mot de passe trop faible." : "Activation impossible pour le moment.");
+    } finally { b.disabled = false; }
+  });
+}
+
+</script>
+</body>
+</html>
