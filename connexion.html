@@ -137,7 +137,7 @@ if (!configOK) {
   const s = await session();
   if (s && s.inactif) { await signOut(auth).catch(() => {}); oublierSession(); }
   else if (s && s.profil && s.profil.doitChangerMdp) vue("f-mdp");
-  else if (s) { $("deja-qui").textContent = s.libelle; $("deja-continuer").href = s.bs ? retour : retourCivil; vue("deja"); }
+  else if (s) { $("deja-qui").textContent = s.libelle; $("deja-continuer").href = s.acteur ? retour : retourCivil; vue("deja"); }
 
   $("deja-sortir").addEventListener("click", async () => { await signOut(auth).catch(() => {}); oublierSession(); vue("choix"); });
   $("g-retour").addEventListener("click", () => vue("choix"));
@@ -160,7 +160,7 @@ if (!configOK) {
       const s2 = await session();
       if (!s2 || s2.inactif) { await signOut(auth).catch(() => {}); oublierSession(); montrer(mC, "Ce compte n’est pas activé. Contacte le staff."); return; }
       if (s2.profil.doitChangerMdp) { vue("f-mdp"); return; }
-      location.replace(s2.bs ? retour : retourCivil);
+      location.replace(s2.acteur ? retour : retourCivil);
     } catch (err) {
       montrer(mC, ["auth/invalid-credential", "auth/wrong-password", "auth/user-not-found", "auth/invalid-email"].includes(err.code)
         ? "Identifiant ou mot de passe incorrect."

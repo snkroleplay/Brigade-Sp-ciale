@@ -11,7 +11,7 @@ Toutes les pages passent d'abord par la **page d'accès** (`connexion.html`), qu
 | **Compte Brigade Spéciale** | Les membres, avec l'identifiant et le mot de passe donnés par le staff | Toute la documentation + l'Espace membres |
 | **Compte Civil** | Tous les autres, en invité, sans mot de passe | La documentation (accueil, hiérarchie, structure, équipements, registre) |
 
-L'onglet **✦ Staff** (création des comptes) n'apparaît que pour **toi, le gérant du site**. Ton compte est déjà prévu : identifiant **`gerant`**. Tu choisiras ton mot de passe à ta première connexion (étape 8).
+L'onglet **✦ Staff** (gestion des comptes) n'apparaît que pour **toi, le gérant du site**, et pour les **modérateurs** que tu nommes. Ton compte est déjà prévu : identifiant **`gerant`**. Tu choisiras ton mot de passe à ta première connexion (étape 8).
 
 > ✅ **Déjà fait pour toi** : le projet Firebase `brigades-speciales` est créé, les étapes 1 à 6 ci-dessous sont terminées et `firebase-config.js` est rempli. Il te reste les étapes **7** (mettre en ligne) et **8** (activer ton compte gérant).
 
@@ -86,20 +86,35 @@ Ensuite, tu te connectes comme tout le monde : identifiant `gerant` + ton mot de
 3. Clique **Copier** et envoie le bloc (site, identifiant, mot de passe provisoire) au membre en privé.
 4. À sa première connexion, le membre choisit son propre mot de passe.
 
-Dans la liste des comptes, tu peux **nommer au Commandement**, **retirer du Commandement**, **désactiver** ou **réactiver** n'importe quel compte.
+Dans la liste des comptes, le bouton **Modifier** permet de changer le **nom affiché**, le **grade** et le **rôle**. Tu peux aussi **désactiver** / **réactiver** un compte, ou le **supprimer** (bouton rouge, avec confirmation). Un compte supprimé ne peut plus se connecter ; son identifiant reste réservé tant que tu ne supprimes pas aussi l'utilisateur dans Firebase › Authentication › Utilisateurs. L'**identifiant de connexion** ne peut pas être modifié depuis le site : crée un nouveau compte et supprime l'ancien.
+
+### Les rôles
+
+**Mandats d'arrêt** : émis par le Gouvernement, la Royauté, les Sous-Officiers ou toi. Tous les membres des Brigades les voient et peuvent les marquer « exécuté » ; l'émetteur peut les annuler, les réactiver ou les supprimer.
+
+
+| Rôle | Ce qu'il peut faire |
+|---|---|
+| **Membre** | Espace membres : missives, ses rapports, les ordres qui lui sont assignés, dossiers |
+| **Sous-Officiers** | Comme Membre + lit et annote tous les rapports, émet les ordres de mission |
+| **Superviseur** | Comme Membre + voit l'onglet Staff et **ajoute** des comptes Membre (ne modifie, ne désactive, ne supprime rien) |
+| **Gouvernement** | Onglet **Gouvernement** : missives avec les Brigades, ordres de mission, mandats d'arrêt. Pas de rapports ni de dossiers |
+| **Modérateur** | Comme Sous-Officiers + gère tous les comptes dans Staff |
+| **Royauté** | Comme Modérateur + onglet Gouvernement |
+| **Gérant (toi)** | Tout. Toi seul peux nommer ou modifier un Modérateur ou un membre de la Royauté |
 
 ---
 
 ## Qui peut faire quoi
 
-| | Civil (invité) | Membre | Commandement | Gérant (toi) |
-|---|---|---|---|---|
-| Documentation (accueil, hiérarchie, structure, équipements, registre) | ✓ | ✓ | ✓ | ✓ |
-| Missives | | ✓ | ✓ | ✓ |
-| Rapports | | Les siens | Tous, + notes | Tous, + notes |
-| Ordres de mission | | Ceux qui lui sont assignés | Émet et gère | Émet et gère |
-| Dossiers | | Lit, crée, modifie les siens | Modifie et supprime tout | Modifie et supprime tout |
-| Onglet ✦ Staff (comptes) | | | | ✓ |
+| | Civil (invité) | Membre | Commandement | Modérateur | Gérant (toi) |
+|---|---|---|---|---|---|
+| Documentation (accueil, hiérarchie, structure, équipements, registre) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Missives | | ✓ | ✓ | ✓ | ✓ |
+| Rapports | | Les siens | Tous, + notes | Tous, + notes | Tous, + notes |
+| Ordres de mission | | Ceux qui lui sont assignés | Émet et gère | Émet et gère | Émet et gère |
+| Dossiers | | Lit, crée, modifie les siens | Modifie et supprime tout | Modifie et supprime tout | Modifie et supprime tout |
+| Onglet ✦ Staff (comptes) | | | | ✓ (sauf modérateurs et gérant) | ✓ |
 
 ## Questions fréquentes
 

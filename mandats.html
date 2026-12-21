@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr" data-acces="acteur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mandats d’arrêt — Brigades Spéciales</title>
+<style>html{background:#12241A}html.verrou body{visibility:hidden}html.verrou-echec body{visibility:visible}html.verrou-echec body>*{display:none!important}html.verrou-echec body::after{content:"Impossible de vérifier ton accès. Vérifie ta connexion internet, puis recharge la page.";display:block;max-width:520px;margin:22vh auto 0;padding:0 6%;font:18px/1.6 Georgia,serif;color:#F1EAD8;text-align:center}</style>
+<script>document.documentElement.classList.add("verrou");setTimeout(function(){var h=document.documentElement;if(h.classList.contains("verrou"))h.classList.add("verrou-echec")},15000);</script>
+<link rel="icon" href="logo-or-vert.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#12241A;color:#F1EAD8}
+a{color:#8FC49A}a:hover{color:#D9B866}
+summary::-webkit-details-marker{display:none}
+details .lbl::after{content:"Ouvrir +"}
+details[open] .lbl::after{content:"Fermer −"}
+[hidden]{display:none!important}
+a:focus-visible,summary:focus-visible{outline:3px solid #D9B866;outline-offset:3px}
+.session{max-width:1160px;margin:0 auto;padding:8px 4% 0;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px 12px;font-family:'Source Serif 4',Georgia,serif;font-size:15px;color:#C7D2BF}
+.session strong{color:#F6EFDD;font-weight:600}
+.session .puce{font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:2px 9px;border:1px solid #8FC49A;color:#8FC49A}
+.session .puce.civil{border-color:#C7D2BF;color:#C7D2BF}
+.session button{font:600 14px 'Source Serif 4',Georgia,serif;color:#D9B866;background:transparent;border:1px solid #D9B866;padding:5px 12px;min-height:34px;cursor:pointer}
+.session button:hover{background:rgba(217,184,102,0.12)}
+</style>
+<link rel="stylesheet" href="bs-membres.css">
+</head>
+<body>
+<div style="color: #F1EAD8">
+  <header style="background: #1B3426; border-bottom: 1px solid #3E5E48">
+    <div id="session" class="session" hidden aria-live="polite"></div>
+    <div style="max-width: 1160px; margin: 0 auto; padding: 8px 4%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px">
+      <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #F1EAD8">
+        <img src="logo-or-vert.png" alt="Emblème des Brigades Spéciales" style="width: 44px; height: 44px; object-fit: contain; display: block">
+        <span style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 700">Brigades Spéciales</span>
+      </a>
+      <nav aria-label="Pages du site" style="display: flex; flex-wrap: wrap; gap: 0 4px"><a href="index.html" style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #F1EAD8; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Accueil</a><a href="hierarchie.html" style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #F1EAD8; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Hiérarchie</a><a href="structure.html" style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #F1EAD8; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Structure</a><a href="equipements.html" style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #F1EAD8; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Équipements</a><a href="registre.html" style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #F1EAD8; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Registre</a><a href="missives.html" data-bs hidden aria-current="page" style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #F1EAD8; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; box-shadow: inset 0 -2px 0 #D9B866">Espace membres</a><a href="gouvernement.html" data-gouv hidden style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #F1EAD8; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Gouvernement</a><a href="admin.html" data-gerant hidden style="font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: #D9B866; text-decoration: none; padding: 10px 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true">✦</span>Staff</a></nav>
+    </div>
+  </header>
+  <div class="zone">
+    <p style="margin: 6px 0 4px; font-family: 'Source Serif 4', Georgia, serif; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #D9B866">Espace membres</p>
+    <nav class="sections" aria-label="Sections de l’espace membres"><a class="section" href="missives.html">Missives</a><a class="section" href="rapports.html" data-bs hidden>Rapports</a><a class="section" href="ordres.html">Ordres de mission</a><a class="section" href="mandats.html" aria-current="page">Mandats d’arrêt</a><a class="section" href="dossiers.html" data-bs hidden>Dossiers</a></nav>
+    <div id="app">
+      <div class="onglets" role="tablist" aria-label="Mandats d’arrêt" id="ong">
+        <button class="onglet" role="tab" aria-selected="true" data-vue="actifs">Mandats actifs <span id="n-actifs"></span></button>
+        <button class="onglet" role="tab" aria-selected="false" data-vue="clos">Exécutés / annulés <span id="n-clos"></span></button>
+        <button class="onglet" role="tab" aria-selected="false" data-vue="nouveau" data-admin hidden>✚ Émettre un mandat</button>
+      </div>
+      <div id="vue-liste" class="grille">
+        <div class="liste" style="gap: 10px">
+          <div id="filtres"></div>
+          <div id="liste" style="display: flex; flex-direction: column; gap: 10px" aria-label="Liste"></div>
+        </div>
+        <section class="detail panel" id="detail" aria-live="polite"><p class="muted">Choisis un mandat dans la liste.</p></section>
+      </div>
+      <form id="vue-nouveau" class="panel" style="margin-top: 18px" hidden novalidate>
+        <h2>Émettre un mandat d’arrêt</h2>
+        <p class="aide" style="margin-top: 0">Le mandat est visible par tous les membres des Brigades Spéciales, qui sont chargés de l’exécuter.</p>
+        <div id="msg-form" role="alert"></div>
+        <div class="deux">
+          <div class="champ"><label for="m-cible">Personne recherchée</label><input id="m-cible" maxlength="120" required></div>
+          <div class="champ"><label for="m-alias">Alias / pseudo Roblox</label><input id="m-alias" maxlength="120"></div>
+          <div class="champ"><label for="m-prio">Priorité</label><select id="m-prio"><option>Normale</option><option>Haute</option><option>Urgente</option></select></div>
+        </div>
+        <div class="champ"><label for="m-motif">Motif</label><input id="m-motif" maxlength="300" required placeholder="Ex. : Trahison envers la Couronne"></div>
+        <div class="champ"><label for="m-desc">Instructions et signalement</label><textarea id="m-desc" maxlength="8000" style="min-height: 160px"></textarea><span class=aide>Où le trouver, comment le reconnaître, consignes (vivant, discrétion…).</span></div>
+        <button class="btn" type="submit">Émettre le mandat</button>
+      </form>
+    </div>
+  </div>
+  <footer style="margin-top: 56px; background: #1B3426; border-top: 1px solid #3E5E48; padding: 26px 4%; text-align: center">
+    <img src="logo-or-vert.png" alt="Emblème des Brigades Spéciales" style="width: 52px; height: 52px; object-fit: contain; display: block; margin: 0 auto 6px">
+    <p style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 16px; letter-spacing: 1px; color: #F1EAD8">Documentation Officielle - Brigade Spéciale</p>
+  </footer>
+</div>
+<script type="module">
+
+import { configOK, db, el, garder, dateCourte, afficherErreurConfig, chargerMembres, nomDe, onglets } from "./bs-membres.js";
+import { collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+if (!configOK) { afficherErreurConfig(document.getElementById("app")); }
+else {
+  const s = await garder("acteur");
+  const moi = s.user.uid, admin = s.commandement, peutEmettre = admin || s.gouv;
+  const membres = await chargerMembres();
+  const nom = (u) => (u === moi ? "toi" : nomDe(membres, u));
+  if (peutEmettre) document.querySelectorAll("[data-admin]").forEach((x) => (x.hidden = false));
+  const STATUT = { actif: ["Actif", "rouge"], execute: ["Exécuté", "vert"], annule: ["Annulé", "gris"] };
+  const PRIO = { Normale: "gris", Haute: "or", Urgente: "rouge" }, RANG = { Urgente: 0, Haute: 1, Normale: 2 };
+  let vue = "actifs", mandats = [], choisi = null;
+  const liste = document.getElementById("liste"), detail = document.getElementById("detail");
+  const videDetail = () => { choisi = null; detail.replaceChildren(el("p", { class: "muted" }, "Choisis un mandat dans la liste.")); };
+  const actif = (m) => m.statut === "actif";
+
+  onglets(document.getElementById("ong"), (v) => {
+    vue = v;
+    document.getElementById("vue-liste").hidden = v === "nouveau";
+    document.getElementById("vue-nouveau").hidden = v !== "nouveau";
+    if (v === "nouveau") { document.getElementById("m-cible").focus(); return; }
+    videDetail(); rendre();
+  });
+
+  function rendre() {
+    document.getElementById("n-actifs").textContent = `(${mandats.filter(actif).length})`;
+    document.getElementById("n-clos").textContent = `(${mandats.filter((m) => !actif(m)).length})`;
+    const vis = mandats.filter((m) => (vue === "actifs") === actif(m));
+    if (!vis.length) { liste.replaceChildren(el("p", { class: "vide" }, vue === "actifs" ? "Aucun mandat d’arrêt actif." : "Aucun mandat clôturé.")); return; }
+    liste.replaceChildren(...vis.map((m) => el("button", { type: "button", class: "item", "aria-current": String(choisi === m.id), onclick: () => ouvrir(m.id) },
+      el("span", { class: "objet" }, m.cible, m.alias ? el("span", { class: "muted", style: "font-weight:400;font-size:16px" }, ` — « ${m.alias} »`) : null),
+      el("span", { class: "extrait" }, m.motif),
+      el("span", { class: "date" }, el("span", { class: `badge ${STATUT[m.statut][1]}` }, STATUT[m.statut][0]), " ",
+        el("span", { class: `badge ${PRIO[m.priorite] || "gris"}` }, m.priorite), ` · émis par ${nom(m.creePar)}`))));
+  }
+
+  onSnapshot(collection(db, "mandats"), (snap) => {
+    mandats = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) =>
+      (RANG[a.priorite] ?? 3) - (RANG[b.priorite] ?? 3) || (b.creeLe?.toMillis?.() || Date.now()) - (a.creeLe?.toMillis?.() || Date.now()));
+    rendre(); if (choisi) ouvrir(choisi, true);
+  });
+
+  const statut = (m, st) => updateDoc(doc(db, "mandats", m.id), { statut: st, majLe: serverTimestamp(), majPar: moi });
+
+  function ouvrir(id, maj) {
+    const m = mandats.find((x) => x.id === id); if (!m) { videDetail(); return; }
+    choisi = id; if (!maj) rendre();
+    const gere = admin || m.creePar === moi;
+    detail.replaceChildren(
+      el("p", { class: "surtitre" }, "Mandat d’arrêt"),
+      el("div", { style: "display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px" }, el("h2", { style: "margin:0;flex:1 1 260px" }, m.cible),
+        el("span", { class: `badge ${STATUT[m.statut][1]}` }, STATUT[m.statut][0])),
+      el("dl", { class: "fiche" },
+        el("dt", {}, "Alias"), el("dd", {}, m.alias || "—"),
+        el("dt", {}, "Motif"), el("dd", {}, m.motif),
+        el("dt", {}, "Priorité"), el("dd", {}, el("span", { class: `badge ${PRIO[m.priorite] || "gris"}` }, m.priorite)),
+        el("dt", {}, "Émis par"), el("dd", {}, `${nom(m.creePar)} · ${dateCourte(m.creeLe)}`),
+        m.statut !== "actif" ? [el("dt", {}, "Clôturé par"), el("dd", {}, `${m.majPar ? nom(m.majPar) + " · " : ""}${dateCourte(m.majLe)}`)] : null),
+      m.description ? el("div", { class: "corps" }, m.description) : null,
+      (s.bs || gere) ? el("div", { class: "actions" },
+        m.statut === "actif" && s.bs ? el("button", { type: "button", class: "btn", onclick: () => statut(m, "execute") }, "Marquer comme exécuté") : null,
+        m.statut === "actif" && gere ? el("button", { type: "button", class: "btn-out", onclick: () => statut(m, "annule") }, "Annuler le mandat") : null,
+        m.statut !== "actif" && gere ? el("button", { type: "button", class: "btn-out", onclick: () => statut(m, "actif") }, "Réactiver") : null,
+        gere ? el("button", { type: "button", class: "btn-out danger", onclick: async () => { if (confirm("Supprimer définitivement ce mandat ?")) { await deleteDoc(doc(db, "mandats", m.id)); videDetail(); } } }, "Supprimer") : null) : null);
+  }
+
+  if (peutEmettre) {
+    const f = document.getElementById("vue-nouveau"), msg = document.getElementById("msg-form");
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const cible = document.getElementById("m-cible").value.trim(), motif = document.getElementById("m-motif").value.trim();
+      if (!cible || !motif) { msg.className = "err"; msg.textContent = "Il faut au moins la personne recherchée et le motif."; return; }
+      const b = f.querySelector("button[type=submit]"); b.disabled = true;
+      try {
+        const ref = await addDoc(collection(db, "mandats"), { cible, motif, alias: document.getElementById("m-alias").value.trim(),
+          description: document.getElementById("m-desc").value.trim(), priorite: document.getElementById("m-prio").value,
+          statut: "actif", creePar: moi, creeLe: serverTimestamp(), majLe: serverTimestamp(), majPar: moi });
+        f.reset(); msg.className = ""; msg.textContent = "";
+        document.querySelector('.onglet[data-vue="actifs"]').click();
+        choisi = ref.id; if (mandats.some((x) => x.id === ref.id)) ouvrir(ref.id);
+      } catch (err) { msg.className = "err"; msg.textContent = "Impossible d’émettre le mandat pour le moment."; }
+      finally { b.disabled = false; }
+    });
+  }
+}
+
+</script>
+<script type="module" src="bs-nav.js"></script>
+</body>
+</html>

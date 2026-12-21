@@ -13,10 +13,20 @@ service cloud.firestore {
         && exists(/databases/$(db)/documents/config/site)
         && get(/databases/$(db)/documents/config/site).data.gerant == request.auth.uid;
     }
-    // Membre actif des Brigades Spéciales (les civils invités n'en font jamais partie).
-    function membre() { return gerant() || (aFiche() && fiche().actif == true && fiche().get('type', 'bs') == 'bs'); }
-    // Commandement : officiers qui lisent tous les rapports et émettent les ordres (et le gérant).
-    function admin() { return gerant() || (membre() && fiche().get('role', 'membre') == 'commandement'); }
+    function role() { return fiche().get('role', 'membre'); }
+    // Membre actif des Brigades Spéciales (ni les civils invités, ni le Gouvernement).
+    function membre() { return gerant() || (aFiche() && fiche().actif == true && fiche().get('type', 'bs') == 'bs' && role() != 'gouvernement'); }
+    // Modérateurs et Royauté : gèrent les comptes comme le gérant (sauf le gérant et entre eux).
+    function staff() { return gerant() || (membre() && role() in ['moderateur', 'royaute']); }
+    // Superviseur : peut seulement ajouter des comptes « Membre ».
+    function superviseur() { return membre() && role() == 'superviseur'; }
+    // Sous-Officiers (valeur 'commandement') : lisent tous les rapports, émettent les ordres (+ gérant, modérateurs, Royauté).
+    function admin() { return gerant() || (membre() && role() in ['commandement', 'moderateur', 'royaute']); }
+    // Gouvernement & Conseil : Gouvernement, Royauté et gérant (onglet Gouvernement).
+    function gouv() { return gerant() || (aFiche() && fiche().actif == true && role() in ['gouvernement', 'royaute']); }
+    // Peut utiliser les missives, ordres et mandats : membres des Brigades + Gouvernement.
+    function acteur() { return membre() || gouv(); }
+    function gerantUid() { return get(/databases/$(db)/documents/config/site).data.gerant; }
 
     // Désignation du gérant : créée une seule fois, à l'activation du compte « gerant ».
     // Personne ne peut ensuite la modifier ni la supprimer depuis le site.
@@ -28,11 +38,22 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['gerant', 'creeLe']);
     }
 
-    // Comptes : lisibles par les membres, créés et gérés UNIQUEMENT par le gérant.
+    // Comptes : lisibles par les membres, gérés par le gérant, les modérateurs et la Royauté.
+    // Seul le gérant donne ou retire les rôles Modérateur et Royauté ; le superviseur ne fait qu'ajouter des membres.
     match /membres/{uid} {
-      allow read: if membre() || (connecte() && request.auth.uid == uid);
-      allow create, delete: if gerant();
+      allow read: if acteur() || (connecte() && request.auth.uid == uid);
+      allow create: if gerant()
+        || (staff() && !(request.resource.data.get('role', 'membre') in ['moderateur', 'royaute']))
+        || (superviseur() && request.resource.data.get('role', 'membre') == 'membre'
+            && request.resource.data.get('actif', false) == true && request.resource.data.get('type', 'bs') == 'bs');
+      allow delete: if gerant()
+        || (staff() && uid != request.auth.uid && uid != gerantUid()
+            && !(resource.data.get('role', 'membre') in ['moderateur', 'royaute']));
       allow update: if gerant()
+        || (staff() && uid != request.auth.uid && uid != gerantUid()
+            && !(resource.data.get('role', 'membre') in ['moderateur', 'royaute'])
+            && !(request.resource.data.get('role', 'membre') in ['moderateur', 'royaute'])
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nom', 'grade', 'role', 'actif']))
         || (connecte() && request.auth.uid == uid
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['doitChangerMdp'])
             && request.resource.data.doitChangerMdp == false);
@@ -40,8 +61,8 @@ service cloud.firestore {
 
     // Missives : visibles uniquement par leurs participants.
     match /missives/{id} {
-      allow read: if membre() && request.auth.uid in resource.data.participants;
-      allow create: if membre()
+      allow read: if acteur() && request.auth.uid in resource.data.participants;
+      allow create: if acteur()
         && request.resource.data.auteur == request.auth.uid
         && request.auth.uid in request.resource.data.participants
         && request.resource.data.participants.size() >= 2
@@ -49,7 +70,7 @@ service cloud.firestore {
         && request.resource.data.objet is string
         && request.resource.data.objet.size() <= 140
         && request.resource.data.statut == 'en_cours';
-      allow update: if membre()
+      allow update: if acteur()
         && request.auth.uid in resource.data.participants
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['statut', 'majLe', 'dernier', 'dernierAuteur'])
         && request.resource.data.statut in ['en_cours', 'terminee'];
@@ -58,8 +79,8 @@ service cloud.firestore {
         function participant() {
           return request.auth.uid in get(/databases/$(db)/documents/missives/$(id)).data.participants;
         }
-        allow read: if membre() && participant();
-        allow create: if membre() && participant()
+        allow read: if acteur() && participant();
+        allow create: if acteur() && participant()
           && request.resource.data.auteur == request.auth.uid
           && request.resource.data.texte is string
           && request.resource.data.texte.size() > 0
@@ -81,14 +102,32 @@ service cloud.firestore {
       allow delete: if admin();
     }
 
-    // Ordres de mission : émis par le Commandement, visibles par les membres assignés.
+    // Ordres de mission : émis par les Sous-Officiers ou le Gouvernement, visibles par les assignés et l'émetteur.
     match /ordres/{id} {
-      allow read: if admin() || (membre() && request.auth.uid in resource.data.assignes);
-      allow create, delete: if admin();
+      allow read: if admin()
+        || (acteur() && (request.auth.uid in resource.data.assignes || resource.data.creePar == request.auth.uid));
+      allow create: if (admin() || gouv()) && request.resource.data.creePar == request.auth.uid;
+      allow delete: if admin() || (gouv() && resource.data.creePar == request.auth.uid);
       allow update: if (admin()
+          || (gouv() && resource.data.creePar == request.auth.uid)
           || (membre() && request.auth.uid in resource.data.assignes
               && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['statut', 'majLe', 'majPar'])))
         && request.resource.data.statut in ['a_faire', 'en_cours', 'terminee'];
+    }
+
+    // Mandats d'arrêt : émis par les Sous-Officiers ou le Gouvernement, lus par toutes les Brigades.
+    match /mandats/{id} {
+      allow read: if acteur();
+      allow create: if (admin() || gouv())
+        && request.resource.data.creePar == request.auth.uid
+        && request.resource.data.statut == 'actif'
+        && request.resource.data.cible is string && request.resource.data.cible.size() > 0
+        && request.resource.data.motif is string && request.resource.data.motif.size() > 0;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['statut', 'majLe', 'majPar'])
+        && request.resource.data.statut in ['actif', 'execute', 'annule']
+        && (admin() || (gouv() && resource.data.creePar == request.auth.uid)
+            || (membre() && resource.data.statut == 'actif' && request.resource.data.statut == 'execute'));
+      allow delete: if admin() || (gouv() && resource.data.creePar == request.auth.uid);
     }
 
     // Dossiers : consultables et alimentés par tous les membres actifs.

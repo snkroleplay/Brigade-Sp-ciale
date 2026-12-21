@@ -55,7 +55,7 @@ async function lireSession(user) {
   if (!user) return null;
   if (user.isAnonymous) {
     const nom = user.displayName || "";
-    return { user, invite: true, type: "civil", bs: false, commandement: false, gerant: false, nom,
+    return { user, invite: true, type: "civil", role: "civil", bs: false, gouv: false, acteur: false, commandement: false, gerant: false, staff: false, accesStaff: false, moderateur: false, superviseur: false, nom,
       libelle: nom ? `Civil — ${nom}` : "Civil (invité)" };
   }
   let profil = null, gerantUid = null;
@@ -67,8 +67,15 @@ async function lireSession(user) {
   if (!profil || profil.actif !== true) return { user, inactif: true };
   const gerant = gerantUid === user.uid;
   const type = profil.type || "bs";
-  return { user, profil, invite: false, type, bs: type === "bs", gerant,
-    commandement: gerant || profil.role === "commandement", nom: profil.nom || "",
+  const role = profil.role || "membre";
+  const bs = type === "bs" && role !== "gouvernement";          // accès à l'Espace membres
+  const moderateur = !gerant && bs && (role === "moderateur" || role === "royaute");
+  const superviseur = !gerant && bs && role === "superviseur";
+  const gouv = gerant || role === "gouvernement" || role === "royaute";   // onglet Gouvernement
+  return { user, profil, invite: false, type, role, bs, gouv, acteur: bs || gouv, gerant, moderateur, superviseur, gerantUid,
+    staff: gerant || moderateur,                    // gère tous les comptes
+    accesStaff: gerant || moderateur || superviseur, // voit l'onglet Staff
+    commandement: gerant || moderateur || role === "commandement", nom: profil.nom || "",
     libelle: `${profil.grade ? profil.grade + " " : ""}${profil.nom || ""}`.trim() };
 }
 
@@ -76,7 +83,7 @@ export function ouvrirPage() { document.documentElement.classList.remove("verrou
 
 function rediriger(vers) { location.replace(vers); return new Promise(() => {}); }
 
-// Garde d'accès d'une page. niveau : "civil" (tout le monde connecté), "bs" (membres), "gerant".
+// Garde d'accès d'une page. niveau : "civil" (tout le monde connecté), "bs" (membres), "staff" (gérant, modérateurs, royauté, superviseurs).
 // Ne rend la main que si l'accès est accordé ; sinon envoie vers la bonne page.
 export async function garder(niveau = "civil") {
   if (!configOK) { ouvrirPage(); return null; }
@@ -86,8 +93,10 @@ export async function garder(niveau = "civil") {
   if (!s) return rediriger(`connexion.html?retour=${retour}`);
   if (s.inactif) { await fb.signOut(auth).catch(() => {}); return rediriger("connexion.html?inactif=1"); }
   if (s.profil && s.profil.doitChangerMdp) return rediriger(`connexion.html?retour=${retour}`);
-  if (niveau === "bs" && !s.bs) return rediriger("index.html");
-  if (niveau === "gerant" && !s.gerant) return rediriger(s.bs ? "missives.html" : "index.html");
+  if (niveau === "bs" && !s.bs) return rediriger(s.gouv ? "gouvernement.html" : "index.html");
+  if (niveau === "acteur" && !s.acteur) return rediriger("index.html");
+  if (niveau === "gouv" && !s.gouv) return rediriger(s.bs ? "missives.html" : "index.html");
+  if (niveau === "staff" && !s.accesStaff) return rediriger(s.bs ? "missives.html" : "index.html");
   ouvrirPage();
   return s;
 }
@@ -137,6 +146,9 @@ export async function chargerMembres() {
   (await fb.getDocs(fb.collection(db, "membres"))).forEach((d) => { m[d.id] = d.data(); });
   return m;
 }
+
+export const ROLES = { membre: "Membre", commandement: "Sous-Officiers", superviseur: "Superviseur",
+  gouvernement: "Gouvernement", moderateur: "Modérateur", royaute: "Royauté" };
 
 export function nomDe(membres, uid) {
   const m = membres[uid];

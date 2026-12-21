@@ -13,7 +13,8 @@ Pour brancher le site à Firebase et activer le compte gérant : **GUIDE-FIREBAS
 ## Pages
 - `connexion.html` : page d'accès (choix Brigade Spéciale / Civil)
 - `index.html`, `hierarchie.html`, `structure.html`, `equipements.html`, `registre.html` : documentation (civils et membres)
-- `missives.html`, `rapports.html`, `ordres.html`, `dossiers.html` : Espace membres (membres uniquement)
+- `missives.html`, `rapports.html`, `ordres.html`, `mandats.html`, `dossiers.html` : Espace membres
+- `gouvernement.html` : onglet Gouvernement (Gouvernement, Royauté, gérant)
 - `admin.html` : onglet Staff, gestion des comptes (gérant uniquement)
 
 ## Fichiers techniques
